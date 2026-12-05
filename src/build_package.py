@@ -17,7 +17,7 @@ def put(dst, *srcs):
         s = ROOT / s
         (shutil.copytree(s, d / s.name, dirs_exist_ok=True) if s.is_dir() else shutil.copy2(s, d / s.name))
 
-put('01_สไลด์นำเสนอ', 'docs/slides.pdf', 'docs/slides.pptx')
+put('01_สไลด์นำเสนอ', 'docs/slides.pdf', 'docs/slides.pptx', 'docs/qa_prep.pdf')
 put('02_QuickGuide_Infographic', 'docs/quick_guide.pdf', 'docs/infographic.pdf', 'docs/infographic.png')
 put('03_เว็บแดชบอร์ด', 'docs/assets/web_overview.jpg', 'docs/assets/web_mobile.jpg')
 put('04_Notebook', 'notebooks/01_data_prep_eda.ipynb', 'notebooks/01_data_prep_eda.html')
@@ -47,7 +47,7 @@ F = json.loads((ROOT / 'outputs/marts/facts.json').read_text(encoding='utf-8'))[
 ## ในแพ็กเกจนี้
 | โฟลเดอร์ | เนื้อหา |
 |---|---|
-| `01_สไลด์นำเสนอ` | สไลด์ 10 หน้า PDF + PPTX (มีโน้ตผู้พูด ~8–9 นาที) |
+| `01_สไลด์นำเสนอ` | สไลด์ 10 หน้า PDF + PPTX (มีโน้ตผู้พูด ~8–9 นาที) · `qa_prep.pdf` สคริปต์พูด + คำถาม-คำตอบ 13 ข้อ |
 | `02_QuickGuide_Infographic` | Quick Guide 1 หน้า (PDF) · Infographic (PDF + PNG) |
 | `03_เว็บแดชบอร์ด` | ภาพหน้าจอเว็บ (คอม + มือถือ) — ใช้งานจริงที่ลิงก์ด้านบน |
 | `04_Notebook` | `01_data_prep_eda.ipynb` (รันแล้ว) + HTML เปิดอ่านได้ทันที |

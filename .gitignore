@@ -14,3 +14,4 @@ __pycache__/
 .claude/settings.local.json
 docs/_slides_raw.pptx
 dist/
+SUBMIT_NOW.html

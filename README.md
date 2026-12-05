@@ -32,6 +32,8 @@
 | `src/make_notebook.py` | สร้าง+รัน `notebooks/01_data_prep_eda.ipynb` และ `.html` (รันทุกขั้นตามลำดับ) |
 | `src/build_slides.py` | `docs/slides.pptx` + `.pdf` (10 หน้า มีโน้ตผู้พูด) |
 | `src/build_docs.py` | `docs/quick_guide.pdf`, `docs/infographic.pdf/.png` |
+| `src/build_qa.py` | `docs/qa_prep.pdf` สคริปต์พูดพร้อมเวลา + คำถาม-คำตอบ 13 ข้อ |
+| `src/build_submit_list.py` | `SUBMIT_NOW.html` รายการส่งงานแบบสด (นับถอยหลัง, ตรวจเว็บ/ไฟล์/GitHub/zip อัตโนมัติ) |
 | `src/build_package.py` | รวมงานส่งทั้งหมดเป็นไฟล์เดียว `dist/itkpt681.zip` |
 | `index.html` | เว็บแดชบอร์ด (ไฟล์เดียว ไม่มีไลบรารีภายนอก) |
 | `powerbi/` | โมเดล Power BI: Power Query, ความสัมพันธ์, DAX 20 measures, `build_report.py` (หน้า PBIR 5 หน้า) |
