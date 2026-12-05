@@ -2,9 +2,9 @@
 
 | # | รายการ | ไฟล์ / ลิงก์ | สถานะ |
 |---|---|---|---|
-| 1 | URL ระบบ https เปิดจากเครือข่ายอื่น/มือถือได้ | https://toyotaasa49-del.github.io/itkpt681/ | ☐ รอ push ขึ้น GitHub + เปิด Pages (ทดสอบ local แล้ว) |
+| 1 | URL ระบบ https เปิดจากเครือข่ายอื่น/มือถือได้ | https://toyotaasa49-del.github.io/itkpt681/ | ☑ ออนไลน์แล้ว ทดสอบล็อกอิน/ตัวเลข/รูปครบ (โหลดข้อมูลจริง ~0.9 วินาที) |
 | 2 | บัญชีทดสอบกรรมการ ดู + ส่งออก แก้ไขไม่ได้ | `judge` / รหัสใน `JUDGE_ACCOUNT.local.txt` (ไม่ขึ้น GitHub) | ☑ ทดสอบล็อกอินถูก/ผิดแล้ว |
-| 3 | Source code zip + GitHub (notebook, แอป, requirements.txt, README) | `src/`, `notebooks/01_data_prep_eda.ipynb/.html`, `index.html`, `requirements.txt`, `README.md` · zip: `git archive -o ../itkpt681.zip HEAD` | ☐ รอ commit |
+| 3 | Source code zip + GitHub (notebook, แอป, requirements.txt, README) | `src/`, `notebooks/01_data_prep_eda.ipynb/.html`, `index.html`, `requirements.txt`, `README.md` · zip: `git archive -o ../itkpt681.zip HEAD` | ☑ https://github.com/toyotaasa49-del/itkpt681 |
 | 4 | ผลลัพธ์ CSV + PNG | `outputs/clean`, `outputs/quality`, `outputs/eda`, `outputs/marts`, `outputs/figures` (14 ภาพ) | ☑ |
 | 5 | Data Dictionary CSV/Excel + หน้าในเว็บ | `docs/data_dictionary.csv/.xlsx` (48 ฟิลด์) · แท็บ “พจนานุกรมข้อมูล” | ☑ |
 | 6 | Quick Guide 1 หน้า (PDF) | `docs/quick_guide.pdf` | ☑ (สร้างใหม่ด้วย URL จริง) |
@@ -21,7 +21,7 @@
 | 3.5.2 EDA | `outputs/eda/summary_stats.csv`, กราฟ 04–14, `relationships.csv`, `facet_gender_age_*.csv`, notebook ส่วน 4–6 |
 | 3.5.3 สื่อสาร | เว็บ: What/So what/Now what ทุกหน้า, ภาพรวม → รายละเอียด, ตัวกรอง/ค้นหา/เรียง/CSV/PDF, สถานะโหลด/ว่าง/ผิดพลาด, data-as-of + เวอร์ชันท้ายหน้า |
 | 3.5.4 ใช้งานง่าย | ≤ 1–3 คลิกถึงคำตอบ, breadcrumb, แท็บ “วิธีใช้”, focus ring คีย์บอร์ด, aria-label, คอนทราสต์ AA, รองรับมือถือ |
-| 3.5.6 ประสิทธิภาพ | ท้ายเว็บแสดงเวลาโหลด/อัปเดต (วัดจริง: โหลด ~24 ms local, อัปเดต 2–34 ms) · cube รวมยอดล่วงหน้า 19,285 แถวแทน 71,885 |
+| 3.5.6 ประสิทธิภาพ | ท้ายเว็บแสดงเวลาโหลด/อัปเดต (วัดจริงบน GitHub Pages: โหลด 867 ms, อัปเดต ≤ 35 ms · local: โหลด 24 ms) · cube รวมยอดล่วงหน้า 19,285 แถวแทน 71,885 |
 | 3.5.7 สไลด์ | Problem (2) → Method (3) → Findings 1–5 (4–8) → ระบบ (9) → Recommendations เจ้าของ/เวลา/เป้า (10) |
 
 ## ก่อนส่ง
