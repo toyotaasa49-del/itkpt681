@@ -18,7 +18,7 @@
 รายละเอียด: `outputs/answers.md` · ข้อเสนอแนะพร้อมเจ้าของ/เวลา: `docs/slides.pdf` หน้า 10
 
 ## ลิงก์และบัญชี
-- **เว็บ:** https://&lt;github-user&gt;.github.io/itkpt681/ (GitHub Pages, เปิดจากมือถือได้)
+- **เว็บ:** https://toyota12123.github.io/itkpt681/ (GitHub Pages, เปิดจากมือถือได้)
 - **บัญชีกรรมการ:** `judge` — สิทธิ์ดูและส่งออกเท่านั้น แก้ไขข้อมูลไม่ได้ (เว็บเป็น static) · รหัสผ่านแจ้งแยก ไม่อยู่ใน repo
 
 ## โครงสร้าง
@@ -39,8 +39,8 @@
 ```powershell
 python -m pip install -r requirements.txt
 python src/make_notebook.py          # = 01_clean → 02_analysis → 03_eda → 04_web_data + notebook/HTML
-python src/build_slides.py "https://<github-user>.github.io/itkpt681/"
-python src/build_docs.py   "https://<github-user>.github.io/itkpt681/"
+python src/build_slides.py "https://toyota12123.github.io/itkpt681/"
+python src/build_docs.py   "https://toyota12123.github.io/itkpt681/"
 python -m http.server 8000           # เปิด http://localhost:8000
 ```
 หรือรันสคริปต์ทีละตัว: `python src/01_clean.py` → `02_analysis.py` → `03_eda.py` → `04_web_data.py`

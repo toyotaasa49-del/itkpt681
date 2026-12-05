@@ -2,7 +2,7 @@
 
 | # | รายการ | ไฟล์ / ลิงก์ | สถานะ |
 |---|---|---|---|
-| 1 | URL ระบบ https เปิดจากเครือข่ายอื่น/มือถือได้ | https://&lt;github-user&gt;.github.io/itkpt681/ | ☐ รอ push ขึ้น GitHub + เปิด Pages (ทดสอบ local แล้ว) |
+| 1 | URL ระบบ https เปิดจากเครือข่ายอื่น/มือถือได้ | https://toyota12123.github.io/itkpt681/ | ☐ รอ push ขึ้น GitHub + เปิด Pages (ทดสอบ local แล้ว) |
 | 2 | บัญชีทดสอบกรรมการ ดู + ส่งออก แก้ไขไม่ได้ | `judge` / รหัสใน `JUDGE_ACCOUNT.local.txt` (ไม่ขึ้น GitHub) | ☑ ทดสอบล็อกอินถูก/ผิดแล้ว |
 | 3 | Source code zip + GitHub (notebook, แอป, requirements.txt, README) | `src/`, `notebooks/01_data_prep_eda.ipynb/.html`, `index.html`, `requirements.txt`, `README.md` · zip: `git archive -o ../itkpt681.zip HEAD` | ☐ รอ commit |
 | 4 | ผลลัพธ์ CSV + PNG | `outputs/clean`, `outputs/quality`, `outputs/eda`, `outputs/marts`, `outputs/figures` (14 ภาพ) | ☑ |

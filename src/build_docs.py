@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]; OUT = ROOT / 'docs'
-URL = H.escape(sys.argv[1] if len(sys.argv) > 1 else 'https://<github-user>.github.io/itkpt681/')
+URL = H.escape(sys.argv[1] if len(sys.argv) > 1 else 'https://toyota12123.github.io/itkpt681/')
 F = json.loads((ROOT / 'outputs/marts/facts.json').read_text(encoding='utf-8')); q1, q2, q3, q4 = F['q1'], F['q2'], F['q3'], F['q4']
 SEG = pd.read_csv(ROOT / 'outputs/marts/segment_summary.csv', encoding='utf-8-sig').set_index('customer_segment')
 pc = lambda v, d=1: f'{v*100:.{d}f}%'; sp = lambda v, d=1: f'{v*100:+.{d}f}%'

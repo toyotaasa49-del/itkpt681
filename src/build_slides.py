@@ -17,7 +17,7 @@ from pptx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parents[1]; MART = ROOT / 'outputs/marts'; OUT = ROOT / 'docs'
 CH = OUT / 'slide_charts'; CH.mkdir(parents=True, exist_ok=True)
-URL = sys.argv[1] if len(sys.argv) > 1 else 'https://<github-user>.github.io/itkpt681/'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://toyota12123.github.io/itkpt681/'
 F = json.loads((MART / 'facts.json').read_text(encoding='utf-8')); q1, q2, q3, q4 = F['q1'], F['q2'], F['q3'], F['q4']
 rd = lambda n: pd.read_csv(MART / n, encoding='utf-8-sig')
 YC, SEG, YS = rd('year_category.csv'), rd('segment_summary.csv'), rd('year_store.csv')
