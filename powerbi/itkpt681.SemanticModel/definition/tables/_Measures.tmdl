@@ -1,0 +1,114 @@
+/// Home table for report measures
+table _Measures
+	lineageTag: 7acfb7f9-2b05-4d24-b432-770e67980d81
+
+	/// ยอดขายสุทธิ = qty x price x (1-discount) หักรับคืนแล้ว
+	measure 'Net Sales' = CALCULATE(SUM(fact_sales[net_sales]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: a6138472-173d-460d-ba41-d296568ca957
+
+	measure 'Gross Sales' = CALCULATE(SUM(fact_sales[gross_sales]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 0a26479d-30fe-4d6d-86e3-c9cad8cd4cbb
+
+	measure 'Discount Amount' = CALCULATE(SUM(fact_sales[discount_amt]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 3 Discount
+		lineageTag: 70522aa4-4a7b-447e-b647-20d89dafeb96
+
+	measure COGS = CALCULATE(SUM(fact_sales[cogs]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 2 Profit
+		lineageTag: 1ab93250-e7ce-498f-af6b-9a4e3b840b4a
+
+	measure 'Gross Profit' = [Net Sales] - [COGS]
+		formatString: #,0
+		displayFolder: 2 Profit
+		lineageTag: 0a618493-b18a-4339-9464-fb929a312fce
+
+	measure 'GM %' = DIVIDE([Gross Profit], [Net Sales])
+		formatString: 0.0%
+		displayFolder: 2 Profit
+		lineageTag: 7c065a7f-a9a2-4617-8218-4607653fdb5d
+
+	measure 'Discount Rate' = DIVIDE([Discount Amount], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: 3 Discount
+		lineageTag: da9d5601-9b1b-4bc0-9f6d-541c2a001ef9
+
+	measure Orders = CALCULATE(DISTINCTCOUNT(fact_sales[order_id]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 74b913ed-c1e1-4ec7-adcd-1129a51da0dd
+
+	measure Units = CALCULATE(SUM(fact_sales[quantity]), fact_sales[in_scope] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 27ad7e31-bc55-49f6-8ca3-d14e6fdb1063
+
+	measure 'Avg Order Value' = DIVIDE([Net Sales], [Orders])
+		formatString: #,0
+		displayFolder: 4 Customer
+		lineageTag: 53e3ca22-7fa5-4e52-a36e-ad037146e2ff
+
+	measure 'Items per Basket' = DIVIDE([Units], [Orders])
+		formatString: 0.0
+		displayFolder: 4 Customer
+		lineageTag: b5bc261c-5bfb-47fd-8b26-999014cb6ed8
+
+	measure 'Returns Amount' = CALCULATE([Net Sales], fact_sales[is_return] = TRUE())
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 018784f8-e84e-4f55-8e6b-88a2840687f0
+
+	measure 'Net Sales PY' = CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 5 YoY
+		lineageTag: 9eedc4ab-c146-4d03-b0ba-5679f94bbeeb
+
+	measure 'Net Sales YoY %' = DIVIDE([Net Sales] - [Net Sales PY], [Net Sales PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 YoY
+		lineageTag: 906ba09f-02a5-436d-8dd8-abcae91be31e
+
+	measure 'Gross Profit PY' = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 5 YoY
+		lineageTag: 1edea5e7-ff35-4676-9851-20264a7f5aac
+
+	measure 'Gross Profit YoY %' = DIVIDE([Gross Profit] - [Gross Profit PY], [Gross Profit PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 YoY
+		lineageTag: d813548e-d666-4f80-a20b-aebc6d978eef
+
+	measure 'Net Sales 3M' = CALCULATE([Net Sales], DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH))
+		formatString: #,0
+		displayFolder: 6 Store Alert
+		lineageTag: ea7fd404-1fee-4207-bb22-8e110c76612c
+
+	measure 'Net Sales 3M PY' = CALCULATE([Net Sales 3M], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 6 Store Alert
+		lineageTag: 464d9392-ddc8-4f99-b46a-c55b54caad05
+
+	/// สาขาผิดปกติ: ≤ -15% ติดกัน 3 เดือน
+	measure 'Store 3M YoY %' = DIVIDE([Net Sales 3M] - [Net Sales 3M PY], [Net Sales 3M PY])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 6 Store Alert
+		lineageTag: 495e3898-f0ef-4666-91ab-6dfe5050939d
+
+	measure 'Share of Sales' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 12dbd92e-228a-4a9e-9240-6be8c76551b3
+
+	column x
+		isNameInferred
+		sourceColumn: [x]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("x", BLANK())
+

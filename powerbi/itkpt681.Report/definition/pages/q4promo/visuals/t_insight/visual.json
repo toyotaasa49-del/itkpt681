@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t_insight",
+  "position": {
+    "x": 16,
+    "y": 566,
+    "z": 700,
+    "width": 1248,
+    "height": 145,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ผล: โปรหมวดของใช้ส่วนตัวไม่คุ้ม",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ปี 2568 ลดราคาทุกรายการ (~20%) แต่จำนวนชิ้นโตเพียง +7.6% เทียบหมวดอื่นที่โตเอง +3.7% (ส่วนเพิ่มราว 395 ชิ้น)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• จ่ายส่วนลดเพิ่ม 326,664 บาท กำไรหมวดนี้หายสุทธิ 270,041 บาท",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ข้อเสนอ: เลิกลดทั้งหมวด ใช้โปรเฉพาะสินค้า/เฉพาะสมาชิก และจำกัดส่วนลด ≤10% ในหมวด GM ต่ำ (อาหารสด เครื่องดื่ม)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

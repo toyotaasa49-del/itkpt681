@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t_insight",
+  "position": {
+    "x": 16,
+    "y": 566,
+    "z": 700,
+    "width": 1248,
+    "height": 145,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ข้อเสนอ: ลงทุนเพิ่มใน Online พร้อมคุมส่วนลด",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Online โต +61.3% เพิ่มกำไรขั้นต้น +67,628 บาท มากที่สุด แต่ GM 20.2% ต่ำกว่าหน้าร้าน (25.7%) เพราะส่วนลดหนักกว่า",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• LINE โต +58.1% ฐานเล็ก เหมาะเป็นช่องทางสื่อสารกับสมาชิก; หน้าร้าน -9.5% อาจเป็นการย้ายช่องทาง",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ข้อควรระวัง: ไม่มีค่าขนส่ง/ค่าแพลตฟอร์มในข้อมูล กำไรจริงของออนไลน์จะต่ำกว่าที่เห็น",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

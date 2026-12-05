@@ -1,0 +1,56 @@
+table dim_customer
+	lineageTag: eaa1d27c-d579-4907-b986-cec41a5bd7b9
+
+	column customer_id
+		dataType: string
+		lineageTag: 456bf2e4-4a51-4cf6-b2f3-db974fae47af
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column gender
+		dataType: string
+		lineageTag: 907a63dc-768c-458c-b70d-bb4e7458c0b5
+		summarizeBy: none
+		sourceColumn: gender
+
+	column birth_year
+		dataType: int64
+		lineageTag: 2bee60e9-a43a-473d-bfe9-7c60fa939a26
+		summarizeBy: none
+		sourceColumn: birth_year
+
+	column member_tier
+		dataType: string
+		lineageTag: 9590f46d-10eb-42bc-8278-4e9f2cd21177
+		summarizeBy: none
+		sourceColumn: member_tier
+
+	column join_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a83774ef-e225-4361-8e30-1c98ff05dd6d
+		summarizeBy: none
+		sourceColumn: join_date
+
+	column age_2025
+		dataType: int64
+		lineageTag: 0aa0cef3-b18d-46dd-8d6e-75fb29853a78
+		summarizeBy: none
+		sourceColumn: age_2025
+
+	column age_group
+		dataType: string
+		lineageTag: d0972fab-602c-4b15-a037-ac0b66af57b4
+		summarizeBy: none
+		sourceColumn: age_group
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\outputs\clean\dim_customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", type text}, {"gender", type text}, {"birth_year", Int64.Type}, {"member_tier", type text}, {"join_date", type date}, {"age_2025", Int64.Type}, {"age_group", type text}}, "en-US")
+				in
+				    Typed
+

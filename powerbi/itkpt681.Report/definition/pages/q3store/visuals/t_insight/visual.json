@@ -1,0 +1,145 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t_insight",
+  "position": {
+    "x": 16,
+    "y": 566,
+    "z": 700,
+    "width": 1248,
+    "height": 145,
+    "tabOrder": 700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "สาขาที่ต้องติดตาม",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• S013 สยามมาร์ท ขอนแก่น 1: เริ่ม พ.ค. 2568, ครึ่งปีหลัง -37.8%, แย่สุด -52.7% (ยังต่ำอยู่ ณ ธ.ค.)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• S017 สยามมาร์ท ขอนแก่น 5: เริ่ม เม.ย. 2568, ครึ่งปีหลัง -22.7%, แย่สุด -33.8% (ยังต่ำอยู่ ณ ธ.ค.)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• S022 สยามมาร์ท ภูเก็ต 2: เริ่ม ก.ค. 2568, ครึ่งปีหลัง -16.5%, แย่สุด -36.1% (ยังต่ำอยู่ ณ ธ.ค.)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• S023 สยามมาร์ท สุราษฎร์ธานี 3: เริ่ม ก.พ. 2568, ครึ่งปีหลัง -1.3%, แย่สุด -27.2% (ฟื้นแล้ว)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ขอนแก่น 2 สาขาตกพร้อมกันกลางปี: ตรวจปัจจัยในพื้นที่ เช่น คู่แข่งเปิดใหม่",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

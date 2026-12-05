@@ -1,0 +1,180 @@
+table fact_sales
+	lineageTag: 920a36bb-43eb-45b9-ab12-ed1d10d4e1a2
+
+	column order_id
+		dataType: string
+		lineageTag: abea42d0-e565-4056-a53f-6f503805cb74
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column line_no
+		dataType: int64
+		isHidden
+		lineageTag: 9ab172e8-7db9-4892-88ca-aad74c01bddd
+		summarizeBy: none
+		sourceColumn: line_no
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 27e624ff-0776-4f78-a514-ad497ecb25e0
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column store_id
+		dataType: string
+		lineageTag: d5db01a5-d3b5-4553-8dad-cdd81424df13
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column customer_id
+		dataType: string
+		lineageTag: 9cb911ae-09f0-4d44-95b1-12eeb8843c38
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column channel
+		dataType: string
+		lineageTag: 4c0f155d-8681-4257-a828-757b2433beaa
+		summarizeBy: none
+		sourceColumn: channel
+
+	column payment_method
+		dataType: string
+		lineageTag: 4adc06aa-f0b6-4587-8eb5-1fff927353b5
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column product_id
+		dataType: string
+		lineageTag: d53afe56-bc29-4304-a1c8-6c4001f04f76
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		lineageTag: 69250288-909a-4d0b-9d76-b2de80114abe
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 45be8c77-75e4-4921-b854-758eb3be3a51
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column discount_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64690ba3-a89c-4b62-807d-61c3d6f49868
+		summarizeBy: none
+		sourceColumn: discount_pct
+
+	column in_scope
+		dataType: boolean
+		isHidden
+		lineageTag: f1652816-d6bf-4ea5-bb95-272cfad09ea4
+		summarizeBy: none
+		sourceColumn: in_scope
+
+	column is_return
+		dataType: boolean
+		isHidden
+		lineageTag: cd25f0d6-c640-4b83-9aa5-265957e80deb
+		summarizeBy: none
+		sourceColumn: is_return
+
+	column unit_cost
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 24071e55-687b-4786-b6a9-6a9b38dcc9e4
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column category
+		dataType: string
+		isHidden
+		lineageTag: 92a75f40-6f0b-4efe-8128-e079e577c468
+		summarizeBy: none
+		sourceColumn: category
+
+	column sub_category
+		dataType: string
+		isHidden
+		lineageTag: 2d0c73fc-5576-4b12-83db-853a09da2f8c
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column brand
+		dataType: string
+		isHidden
+		lineageTag: bd0e0336-2c71-4ea0-b7ab-10db3eb7feac
+		summarizeBy: none
+		sourceColumn: brand
+
+	column gross_sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0e6bc0ed-59b1-44a2-b0cf-8d8a19419c38
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+	column discount_amt
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 952eb450-3782-4199-aa29-72c13c10cc33
+		summarizeBy: sum
+		sourceColumn: discount_amt
+
+	column net_sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d32c5118-3c30-4c66-ba9d-595f37b07e31
+		summarizeBy: sum
+		sourceColumn: net_sales
+
+	column cogs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c81dc2fe-8b22-49b3-96b1-3da8e8364c5c
+		summarizeBy: sum
+		sourceColumn: cogs
+
+	column gross_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a80ded97-bcdc-4d5e-9b22-a1d45b6d9093
+		summarizeBy: sum
+		sourceColumn: gross_profit
+
+	column year
+		dataType: int64
+		lineageTag: 14683e2b-e11d-45e1-b70c-d6696c8acef9
+		summarizeBy: none
+		sourceColumn: year
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e5fd4ea3-11b9-4988-80c5-5a632030db38
+		summarizeBy: none
+		sourceColumn: month
+
+	column customer_segment
+		dataType: string
+		lineageTag: 7d58c349-4c2c-45db-80d4-5845822575fb
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\outputs\clean\fact_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"order_id", type text}, {"line_no", Int64.Type}, {"order_date", type date}, {"store_id", type text}, {"customer_id", type text}, {"channel", type text}, {"payment_method", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"unit_price", type number}, {"discount_pct", type number}, {"in_scope", type logical}, {"is_return", type logical}, {"unit_cost", type number}, {"category", type text}, {"sub_category", type text}, {"brand", type text}, {"gross_sales", type number}, {"discount_amt", type number}, {"net_sales", type number}, {"cogs", type number}, {"gross_profit", type number}, {"year", Int64.Type}, {"month", type date}, {"customer_segment", type text}}, "en-US")
+				in
+				    Typed
+

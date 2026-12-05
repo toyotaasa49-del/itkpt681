@@ -1,0 +1,22 @@
+model Model
+	culture: th-TH
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: th-TH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["MCP-PBIModeling"]
+
+ref table fact_sales
+ref table dim_product
+ref table dim_store
+ref table dim_customer
+ref table Date
+ref table _Measures
+
+ref cultureInfo th-TH
+

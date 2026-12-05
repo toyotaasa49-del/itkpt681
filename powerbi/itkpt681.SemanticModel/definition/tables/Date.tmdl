@@ -1,0 +1,41 @@
+table Date
+	lineageTag: 2b9e390c-3085-4920-9e5e-9cb0549e61aa
+	dataCategory: Time
+
+	column Date
+		isUnique
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		isNameInferred
+		sourceColumn: [Year]
+
+	column 'ปี พ.ศ.'
+		isNameInferred
+		sourceColumn: [ปี พ.ศ.]
+
+	column Month
+		isNameInferred
+		sourceColumn: [Month]
+
+	column YearMonth
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+	column Quarter
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column Half
+		isNameInferred
+		sourceColumn: [Half]
+
+	column YearMonthKey
+		isNameInferred
+		sourceColumn: [YearMonthKey]
+
+	partition Date = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2024,1,1), DATE(2025,12,31)), "Year", YEAR([Date]), "ปี พ.ศ.", YEAR([Date]) + 543, "Month", MONTH([Date]), "YearMonth", YEAR([Date]) & "-" & RIGHT("0" & MONTH([Date]), 2), "YearMonthKey", YEAR([Date]) * 100 + MONTH([Date]), "Quarter", "Q" & QUARTER([Date]), "Half", IF(MONTH([Date]) <= 6, "H1", "H2"))
+

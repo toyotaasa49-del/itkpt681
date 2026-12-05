@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t_insight",
+  "position": {
+    "x": 16,
+    "y": 560,
+    "z": 1300,
+    "width": 1248,
+    "height": 150,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "สรุป",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ยอดขายสุทธิ 2568 7,123,226 บาท (-0.3%) แต่กำไรขั้นต้น 1,744,934 บาท (-12.7%); อัตรากำไร 28.0% → 24.5%",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• สาเหตุหลัก: หมวดของใช้ส่วนตัวกำไรหายไป 270,041 บาท มากกว่ากำไรที่ลดลงทั้งบริษัท (253,921); หมวดอื่นรวมกัน +16,120 บาท",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ส่วนลดเฉลี่ยเพิ่มจาก 4.2% เป็น 8.8% ของยอดขายก่อนลด",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

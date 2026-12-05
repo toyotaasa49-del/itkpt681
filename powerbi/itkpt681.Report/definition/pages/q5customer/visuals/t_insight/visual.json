@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t_insight",
+  "position": {
+    "x": 16,
+    "y": 566,
+    "z": 800,
+    "width": 1248,
+    "height": 145,
+    "tabOrder": 800
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "ข้อค้นพบและการใช้งาน",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ความต่างหลักคือขนาดตะกร้า: Platinum ~10.5 ชิ้น/บิล (863 บาท) vs Silver ~5.5 ชิ้น (464 บาท) แต่ความถี่ ช่องทาง หมวดสินค้า แทบเท่ากัน",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ส่วนลดเท่ากันทุกกลุ่ม = โปรไม่ได้เจาะกลุ่ม; Platinum/Gold ยอดลดลงในปี 2568",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ใช้: ให้สิทธิ์ตามยอดต่อบิลเพื่อดัน Silver → Gold, ชวนลูกค้าทั่วไป (26% ของยอดขาย) สมัครสมาชิก, ใช้โปรเฉพาะสมาชิกแทนลดทั้งหมวด",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#101418"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

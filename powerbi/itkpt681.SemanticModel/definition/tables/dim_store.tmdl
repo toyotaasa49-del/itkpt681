@@ -1,0 +1,56 @@
+table dim_store
+	lineageTag: c1c86409-76df-4983-8957-e75fe8c7f5fa
+
+	column store_id
+		dataType: string
+		lineageTag: a09ac454-3cb9-4c5b-abaa-d52bce423184
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column store_name
+		dataType: string
+		lineageTag: 1072ac59-c1ab-4383-875e-a020d6ecded3
+		summarizeBy: none
+		sourceColumn: store_name
+
+	column region
+		dataType: string
+		lineageTag: 0082ab13-9726-4540-8289-0b572cd704f9
+		summarizeBy: none
+		sourceColumn: region
+
+	column province
+		dataType: string
+		lineageTag: 1319c274-0083-48f5-abea-32cddbd9e8e6
+		summarizeBy: none
+		sourceColumn: province
+
+	column store_type
+		dataType: string
+		lineageTag: 31a30733-d62f-489c-a885-f7a28de7215a
+		summarizeBy: none
+		sourceColumn: store_type
+
+	column area_sqm
+		dataType: int64
+		lineageTag: 26eed386-18c6-4bcb-9e82-e22ef0cd3cbf
+		summarizeBy: none
+		sourceColumn: area_sqm
+
+	column open_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d1f3e64e-9f5a-45c0-a623-ee9729a562fa
+		summarizeBy: none
+		sourceColumn: open_date
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\outputs\clean\dim_store.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"store_id", type text}, {"store_name", type text}, {"region", type text}, {"province", type text}, {"store_type", type text}, {"area_sqm", Int64.Type}, {"open_date", type date}}, "en-US")
+				in
+				    Typed
+

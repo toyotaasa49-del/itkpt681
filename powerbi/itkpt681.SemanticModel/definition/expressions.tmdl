@@ -1,0 +1,4 @@
+/// โฟลเดอร์โปรเจกต์ (เปลี่ยนเมื่อย้ายเครื่อง)
+expression ProjectRoot = "C:\itkpt681" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 51ec60dc-7db6-4c3e-a916-774bb080c337
+
