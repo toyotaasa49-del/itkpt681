@@ -110,7 +110,7 @@ header{{background:var(--navy);color:#fff;padding:16px 22px;display:flex;flex-wr
 header h1{{font-size:20px;margin:0;flex:1;min-width:260px}}.big{{font-size:30px;font-weight:700;color:#F2B705;font-variant-numeric:tabular-nums}}
 .small{{font-size:12.5px;color:#C9D6E8}}header input{{font:inherit;width:92px;padding:3px 6px;border-radius:5px;border:0}}
 .bar{{height:10px;background:#ffffff30;border-radius:5px;overflow:hidden;width:220px}}.bar i{{display:block;height:100%;background:#F2B705}}
-main{{max-width:1100px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px}}
+main{{max-width:1100px;margin:auto;padding:16px 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:14px}}
 .card{{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}}h3{{margin:0 0 6px;font-size:16px;color:var(--navy)}}
 .row{{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #EEF2F6;align-items:flex-start}}.row:last-child{{border:0}}
 .row small{{display:block;color:var(--mut);font-size:12.5px}}.ic{{width:22px;height:22px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}}
