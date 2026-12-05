@@ -1,0 +1,49 @@
+﻿table,column,description,dtype,kind,unit,domain,example,missing_pct,n_unique,source_rule
+fact_sales,order_id,รหัสใบเสร็จ,str,categorical/text,-,T0000001–T0028151,T0000001,0.0,28151,sales_transactions.order_id
+fact_sales,line_no,ลำดับรายการในใบเสร็จ (คีย์หลัก = order_id + line_no),int64,numeric,-,1–60 (≥50 = รายการรับคืนที่ต่อท้าย),1,0.0,20,line_no
+fact_sales,order_date,วันที่ขาย ค.ศ.,datetime64[us],date,date YYYY-MM-DD,2024-01-01 ถึง 2025-12-31,2024-01-01,0.0,731,"order_date (ISO/วว/ดด/ปปปป, พ.ศ. → ลบ 543)"
+fact_sales,store_id,รหัสสาขา (FK → dim_store),str,categorical/text,-,"S001–S024, UNKNOWN",S002,0.0,25,store_id (ว่าง → เติมจากใบเสร็จเดียวกัน)
+fact_sales,customer_id,รหัสสมาชิก (FK → dim_customer); ว่าง = ไม่ใช้บัตรสมาชิก,str,categorical/text,-,C00001–C03000 / ว่าง,C01808,26.54,3141,customer_id
+fact_sales,channel,ช่องทางขาย,str,categorical/text,-,หน้าร้าน / Online / LINE,หน้าร้าน,0.0,3,channel (10 ตัวสะกด → 3)
+fact_sales,payment_method,วิธีชำระเงิน,str,categorical/text,-,QR พร้อมเพย์ / เงินสด / บัตรเครดิต / e-Wallet,บัตรเครดิต,0.0,4,payment_method
+fact_sales,product_id,รหัสสินค้า (FK → dim_product),str,categorical/text,-,P0001–P0120,P0012,0.0,212,product_id (strip + upper)
+fact_sales,quantity,จำนวนชิ้น; ติดลบ = รับคืน,int64,numeric,ชิ้น,−7 ถึง 7,6,0.0,16,quantity
+fact_sales,unit_price,ราคาขายต่อชิ้นก่อนส่วนลด,float64,numeric,บาท (THB),12–298,40.0,0.0,91,"unit_price (ว่าง → ราคาตั้ง, ×100 → หาร 100)"
+fact_sales,discount_pct,สัดส่วนส่วนลด,float64,numeric,สัดส่วน 0–1,"0, 0.05, 0.10, 0.15, 0.20, 0.25",0.0,0.0,6,discount_pct (>1 → หาร 100)
+fact_sales,in_scope,ใช้ในการวิเคราะห์หรือไม่ (False = quantity ผิด หรือสินค้านอกทะเบียน),bool,boolean,boolean,True/False,True,0.0,2,คำนวณ
+fact_sales,is_return,เป็นรายการรับคืน (quantity < 0),bool,boolean,boolean,True/False,False,0.0,2,คำนวณ
+fact_sales,unit_cost,ต้นทุนต่อชิ้น (จาก dim_product),float64,numeric,บาท (THB),8.63–192.28,28.35,0.4,118,products.unit_cost
+fact_sales,category,หมวดสินค้า (จาก dim_product),str,categorical/text,-,6 หมวด,เครื่องดื่ม,0.4,6,products.category
+fact_sales,sub_category,หมวดย่อย,str,categorical/text,-,25 หมวดย่อย,น้ำอัดลม,0.4,25,products.sub_category
+fact_sales,brand,แบรนด์,str,categorical/text,-,6 แบรนด์,TopValue,0.4,6,products.brand
+fact_sales,gross_sales,ยอดขายก่อนส่วนลด = quantity × unit_price,float64,numeric,บาท (THB),,240.0,0.0,550,คำนวณ
+fact_sales,discount_amt,มูลค่าส่วนลด = gross_sales × discount_pct,float64,numeric,บาท (THB),,0.0,0.0,1003,คำนวณ
+fact_sales,net_sales,ยอดขายสุทธิ = quantity × unit_price × (1 − discount_pct),float64,numeric,บาท (THB),,240.0,0.0,1713,คำนวณ (นิยามโจทย์)
+fact_sales,cogs,ต้นทุนขาย = quantity × unit_cost,float64,numeric,บาท (THB),,170.10000000000002,0.4,881,คำนวณ
+fact_sales,gross_profit,กำไรขั้นต้น = net_sales − cogs,float64,numeric,บาท (THB),,69.89999999999998,0.4,3092,คำนวณ (นิยามโจทย์)
+fact_sales,year,ปี ค.ศ. ของ order_date,int64,numeric,ปี,"2024, 2025",2024,0.0,2,คำนวณ
+fact_sales,month,วันแรกของเดือน,datetime64[us],date,date,2024-01-01 …,2024-01-01,0.0,24,คำนวณ
+fact_sales,customer_segment,กลุ่มลูกค้า,str,categorical/text,-,Platinum/Gold/Silver/ลูกค้าทั่วไป/ไม่พบในทะเบียน,Gold,0.0,5,customer_id + member_tier
+dim_product,product_id,รหัสสินค้า (PK),str,categorical/text,-,P0001–P0120,P0001,0.0,120,products.xlsx
+dim_product,product_name,ชื่อสินค้า,str,categorical/text,-,น้ำดื่ม Siam Best 1,น้ำดื่ม Siam Best 1,0.0,120,product_name
+dim_product,category,หมวดสินค้า (ภาษาไทย),str,categorical/text,-,"เครื่องดื่ม, ขนมขบเคี้ยว, อาหารสด, ของใช้ส่วนตัว, ของใช้ในบ้าน, เครื่องเขียน",เครื่องดื่ม,0.0,6,category (strip + แปลอังกฤษ → ไทย)
+dim_product,sub_category,หมวดย่อย,str,categorical/text,-,"น้ำดื่ม, ชาพร้อมดื่ม …",น้ำดื่ม,0.0,25,sub_category
+dim_product,brand,แบรนด์,str,categorical/text,-,"Siam Best, Daily Pro …",Siam Best,0.0,6,brand
+dim_product,unit_price,ราคาตั้ง,float64,numeric,บาท (THB),12–298,30.0,0.0,91,unit_price
+dim_product,unit_cost,ต้นทุนต่อชิ้น,float64,numeric,บาท (THB),8.63–192.28,21.86,0.0,118,unit_cost (ว่าง 3 รายการ → เติม)
+dim_product,cost_imputed,ต้นทุนถูกเติมโดยประมาณ,bool,boolean,boolean,True 3 รายการ,True,0.0,2,คำนวณ
+dim_product,gross_margin_list,อัตรากำไรที่ราคาตั้ง = 1 − cost/price,float64,numeric,สัดส่วน 0–1,0.18–0.47,0.2713,0.0,118,คำนวณ
+dim_store,store_id,รหัสสาขา (PK),str,categorical/text,-,S001–S024,S001,0.0,24,stores.csv
+dim_store,store_name,ชื่อสาขา,str,categorical/text,-,สยามมาร์ท เชียงใหม่ 1,สยามมาร์ท กรุงเทพมหานคร 1,0.0,24,store_name
+dim_store,region,ภาค,str,categorical/text,-,5 ภาค,กรุงเทพฯและปริมณฑล,0.0,5,region (ว่าง S023 → ภาคใต้)
+dim_store,province,จังหวัด,str,categorical/text,-,17 จังหวัด,กรุงเทพฯ,0.0,16,province (Bangkok → กรุงเทพฯ)
+dim_store,store_type,รูปแบบร้าน,str,categorical/text,-,Hyper / Super / Express,Hyper,0.0,3,store_type
+dim_store,area_sqm,พื้นที่ขาย,int64,numeric,ตารางเมตร,"178–6,043",5232,0.0,24,area_sqm
+dim_store,open_date,วันเปิดสาขา ค.ศ.,datetime64[us],date,date,2015-01-09 …,2022-03-26,0.0,24,open_date (พ.ศ. → ค.ศ.)
+dim_customer,customer_id,รหัสสมาชิก (PK),str,categorical/text,-,C00001–C03000,C00001,0.0,3000,customers.csv
+dim_customer,gender,เพศ,str,categorical/text,-,F / M / ไม่ระบุ,F,0.0,3,gender (9 แบบ → 3)
+dim_customer,birth_year,ปีเกิด ค.ศ.,float64,numeric,ปี,1925–2008 / ว่าง,1976.0,1.5,47,"birth_year (พ.ศ. → ลบ 543, ค่าเป็นไปไม่ได้ → ว่าง)"
+dim_customer,member_tier,ระดับสมาชิก,str,categorical/text,-,Silver / Gold / Platinum,Platinum,0.0,3,member_tier
+dim_customer,join_date,วันสมัครสมาชิก,datetime64[us],date,date,2019-01-01 ถึง 2023-12-25,2023-08-06,0.0,1466,join_date
+dim_customer,age_2025,อายุ ณ ปี 2568,float64,numeric,ปี,17–100,49.0,1.5,47,คำนวณ
+dim_customer,age_group,ช่วงอายุ,str,categorical/text,-,"<25, 25-34, 35-44, 45-54, 55+, ไม่ระบุ",45-54,1.5,5,คำนวณ

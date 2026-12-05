@@ -1,0 +1,15 @@
+# ไฟล์ต้นฉบับอาจมีข้อมูลส่วนบุคคล — ไม่ขึ้น GitHub (เอาเฉพาะฉบับลบ PII ใส่ data_raw/public/)
+data_raw/*
+!data_raw/.gitkeep
+!data_raw/public/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pbix.bak
+
+*.local.txt
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+.claude/settings.local.json
+docs/_slides_raw.pptx

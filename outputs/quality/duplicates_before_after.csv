@@ -1,0 +1,6 @@
+﻿table,key,before,before_pct,after,after_pct
+sales,แถวซ้ำทั้งแถว,578,0.794,0,0.0
+sales,order_id + line_no (คีย์หลัก),578,0.794,0,0.0
+products,product_id,1,0.826,0,0.0
+stores,store_id,0,0.0,0,0.0
+customers,customer_id,0,0.0,0,0.0

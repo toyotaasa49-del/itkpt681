@@ -1,0 +1,6 @@
+// ทุกเส้น: many-to-one, single direction (dimension กรอง fact)
+fact_sales[product_id]  -> dim_product[product_id]
+fact_sales[store_id]    -> dim_store[store_id]        // 'UNKNOWN' (19 แถว) ไม่มีคู่ = ปกติ
+fact_sales[customer_id] -> dim_customer[customer_id]  // ค่าว่าง = ลูกค้าทั่วไป, C09xxx ไม่มีคู่ = ปกติ
+fact_sales[order_date]  -> Date[Date]
+// ปิด Auto date/time (File > Options > Data Load) เพื่อไม่ให้เกิด LocalDateTable_* แบบในตัวอย่างเก่า

@@ -1,0 +1,9 @@
+﻿table,stage,rows,cols
+sales_transactions,ดิบ,72775,11
+stores,ดิบ,24,7
+customers,ดิบ,3000,5
+products,ดิบ,121,7
+fact_sales,สะอาด,72197,25
+dim_store,สะอาด,24,7
+dim_customer,สะอาด,3000,7
+dim_product,สะอาด,120,9

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สยามมาร์ท แดชบอร์ด</title>
+<meta name="description" content="แดชบอร์ดวิเคราะห์ยอดขาย กำไร ช่องทาง สาขา โปรโมชัน และลูกค้า สยามมาร์ท รีเทล 2567–2568">
+<style>
+:root{--ink:#16202B;--navy:#0B1F3A;--teal:#0B7A7C;--orange:#C8650F;--red:#B3261E;--green:#1E7B3A;--muted:#4F5B66;--line:#DCE2E9;--bg:#F4F6F9;--card:#fff;--grey:#8C97A3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sarabun','Leelawadee UI','Noto Sans Thai',Tahoma,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+a{color:var(--teal)}button,select,input{font:inherit}
+.hide{display:none!important}small,.muted{color:var(--muted)}
+header{background:var(--navy);color:#fff;padding:10px 20px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;flex:1;min-width:240px}header .meta{font-size:12.5px;opacity:.85}
+.hbtn{background:transparent;border:1px solid #ffffff80;color:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
+.hbtn:hover,.hbtn:focus-visible{background:#ffffff22}
+nav.tabs{display:flex;gap:2px;padding:6px 16px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:8px 12px;border-radius:6px;cursor:pointer;color:var(--muted);white-space:nowrap}
+nav.tabs button.on{background:var(--teal);color:#fff}nav.tabs button:hover:not(.on){background:var(--bg)}
+.filters{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;box-shadow:0 2px 6px #0b1f3a10}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.filters select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;min-width:120px;color:var(--ink);background:#fff}
+.filters .fsum{flex:1;min-width:200px;font-size:12.5px;color:var(--muted)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}.btn:hover{filter:brightness(1.08)}
+.crumb{max-width:1280px;margin:10px auto 0;padding:0 20px;font-size:13px;color:var(--muted)}.crumb a{cursor:pointer}
+main{max-width:1280px;margin:auto;padding:8px 20px 24px}
+h2{font-size:21px;margin:8px 0 2px}h3{font-size:16px;margin:0 0 4px}
+.lead{margin:0 0 12px;color:var(--muted)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(460px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:13px;color:var(--muted)}.kpi .v{font-size:25px;font-weight:700;color:var(--navy);line-height:1.2}
+.kpi .d{font-size:12.5px}.up{color:var(--green)}.down{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card .sub{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.sig{display:block;text-decoration:none;color:inherit;border-left:5px solid var(--teal);cursor:pointer}
+.sig:hover,.sig:focus-visible{background:#f0f7f7}.sig b{color:var(--navy)}.sig .go{color:var(--teal);font-size:13px}
+.sig.bad{border-left-color:var(--red)}.sig.warn{border-left-color:var(--orange)}
+.wsn{background:#F3F8FB;border:1px solid #CFE0EA;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:14px}
+.wsn p{margin:2px 0}.wsn b{color:var(--navy)}
+.tbar{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;align-items:center}.tbar input{padding:6px 10px;border:1px solid var(--line);border-radius:6px;flex:1;min-width:180px}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:480px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#EEF2F6;cursor:pointer;user-select:none}th:hover{background:#E2E8EF}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr:hover td{background:#FAFBFC}
+.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+svg text{font-family:inherit}.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:2px 0 4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#FDECEA;color:var(--red)}.pill.ok{background:#E7F4EC;color:var(--green)}
+.heat td{text-align:center;font-size:12px;padding:4px 6px}
+figure{margin:0}figure img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+footer{max-width:1280px;margin:0 auto 30px;padding:0 20px;font-size:12.5px;color:var(--muted)}
+#overlay{position:fixed;inset:0;background:#f4f6f9e6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:20}
+.spin{width:42px;height:42px;border:5px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#login{max-width:360px;margin:10vh auto;background:#fff;padding:26px;border-radius:12px;border:1px solid var(--line)}
+#login input{width:100%;margin:4px 0 12px;padding:9px 10px;border:1px solid var(--line);border-radius:6px}#err{color:var(--red);font-size:13.5px;min-height:20px}
+:focus-visible{outline:3px solid #E0A100;outline-offset:2px}
+@media (max-width:700px){.filters{position:static;padding:8px 12px}.filters select{min-width:0;width:100%}.filters label{flex:1 1 45%}.kpis{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}main{padding:8px 12px 20px}.kpi .v{font-size:21px}header h1{font-size:17px}}
+@media print{header .hbtn,nav.tabs,.filters select,.filters .btn,.tbar,.crumb{display:none!important}.filters{position:static;box-shadow:none}
+  body{background:#fff}.card,.kpi{break-inside:avoid}.wrap{max-height:none;overflow:visible}}
+</style></head><body>
+<div id="login"><h2 style="margin-top:0">สยามมาร์ท แดชบอร์ด</h2><p class="muted" style="margin-top:0">เข้าสู่ระบบด้วยบัญชีที่ได้รับ</p>
+<label>ชื่อผู้ใช้<input id="u" autocomplete="username"></label>
+<label>รหัสผ่าน<input id="p" type="password" autocomplete="current-password"></label>
+<div id="err" role="alert"></div><button class="btn" id="go" style="width:100%">เข้าสู่ระบบ</button>
+<p><small>สิทธิ์: ดูและส่งออกข้อมูลได้ แก้ไขข้อมูลไม่ได้</small></p></div>
+
+<div id="overlay" class="hide" role="status" aria-live="polite"><div class="spin"></div><div id="ovtext">กำลังโหลดข้อมูล…</div></div>
+
+<div id="app" class="hide">
+<header><h1 id="title">สยามมาร์ท รีเทล</h1><span class="meta" id="asof"></span><span class="meta" id="who"></span>
+<button class="hbtn" id="help">วิธีใช้</button><button class="hbtn" id="pdf" title="พิมพ์หรือบันทึกหน้านี้เป็น PDF">ส่งออก PDF</button><button class="hbtn" id="out">ออกจากระบบ</button></header>
+<nav class="tabs" id="tabs" aria-label="หน้า"></nav>
+<div class="filters" id="filters" aria-label="ตัวกรอง">
+ <label>ปี<select id="fYear"></select></label><label>ภาค<select id="fRegion"></select></label><label>สาขา<select id="fStore"></select></label>
+ <label>ช่องทาง<select id="fChan"></select></label><label>หมวดสินค้า<select id="fCat"></select></label><label>กลุ่มลูกค้า<select id="fSeg"></select></label>
+ <button class="btn ghost" id="reset">ล้างตัวกรอง</button><span class="fsum" id="fsum"></span></div>
+<div class="crumb" id="crumb"></div>
+<main id="main"></main>
+<footer id="foot"></footer>
+</div>
+
+<script>
+const SALT = 'itkpt681-2026', USERS = { 'judge': 'cc63f243e5207805cb0c9a94d149c5f89949bb67459da7d102c5ab0969bd7cfd' };
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C={navy:'#0B1F3A',teal:'#0B7A7C',orange:'#C8650F',red:'#B3261E',grey:'#8C97A3',green:'#1E7B3A',light:'#B8C4CF'};
+const fmt=(v,d=0)=>v==null||!isFinite(v)?'–':v.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>v==null||!isFinite(v)?'–':(v*100).toFixed(d)+'%';
+const spct=(v,d=1)=>v==null||!isFinite(v)?'–':(v>=0?'+':'')+(v*100).toFixed(d)+'%';
+const kfmt=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(2)+' ล.':Math.abs(v)>=1e3?(v/1e3).toFixed(0)+'k':fmt(v);
+const BE=y=>+y+543, thM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const mLabel=ym=>{const[y,m]=ym.split('-');return thM[m-1]+' '+String(BE(y)).slice(2)};
+
+/* ---------------- login ---------------- */
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function login(){const u=$('#u').value.trim(),p=$('#p').value;
+  if(!u||!p){$('#err').textContent='กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';return}
+  if(USERS[u]&&USERS[u]===await sha(SALT+'|'+u+'|'+p)){sessionStorage.setItem('user',u);start()}
+  else $('#err').textContent='ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง (ตัวพิมพ์เล็ก-ใหญ่มีผล)'}
+$('#go').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};$('#u').onkeydown=e=>{if(e.key==='Enter')$('#p').focus()};
+$('#out').onclick=()=>{sessionStorage.clear();location.hash='';location.reload()};
+$('#pdf').onclick=()=>window.print();
+
+/* ---------------- data ---------------- */
+let M,Q,D,CUBE,OCUBE,perf={};
+const F={year:'',region:'',store:'',chan:'',cat:'',seg:''};
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(u+' ตอบกลับ '+r.status);return r.json()}
+async function load(){
+  $('#overlay').classList.remove('hide');$('#ovtext').textContent='กำลังโหลดข้อมูล…';
+  const t0=performance.now();
+  try{[M,Q,D,CUBE,OCUBE]=await Promise.all(['meta','quality','dictionary','cube','ocube'].map(n=>getJSON('data/'+n+'.json')));}
+  catch(e){$('#ovtext').innerHTML='<b>โหลดข้อมูลไม่สำเร็จ</b><br><small>'+esc(e.message)+'<br>ตรวจการเชื่อมต่ออินเทอร์เน็ต หรือเปิดผ่านเว็บเซิร์ฟเวอร์ (ไม่ใช่ดับเบิลคลิกไฟล์)</small><br><button class="btn" onclick="load()">ลองใหม่</button>';
+    $('#overlay').querySelector('.spin').classList.add('hide');return}
+  $('#overlay').querySelector('.spin').classList.remove('hide');
+  perf.load=performance.now()-t0;
+  const ci=Object.fromEntries(CUBE.cols.map((c,i)=>[c,i])),oi=Object.fromEntries(OCUBE.cols.map((c,i)=>[c,i]));
+  CUBE=CUBE.rows.map(r=>({m:r[ci.m],s:r[ci.s],c:r[ci.c],k:r[ci.k],g:r[ci.g],net:r[ci.net],gross:r[ci.gross],disc:r[ci.disc],cogs:r[ci.cogs],units:r[ci.units],orders:r[ci.orders],ret:r[ci.ret]}));
+  OCUBE=OCUBE.rows.map(r=>({m:r[oi.m],s:r[oi.s],c:r[oi.c],g:r[oi.g],orders:r[oi.orders],net:r[oi.net],units:r[oi.units]}));
+  M.yearOf=M.months.map(x=>+x.slice(0,4));M.regionOf=M.stores.map(s=>s.region);
+  setupFilters();$('#overlay').classList.add('hide');route();
+}
+/* filters */
+function opts(sel,list,all){sel.innerHTML='<option value="">'+all+'</option>'+list.map(([v,l])=>'<option value="'+esc(v)+'">'+esc(l)+'</option>').join('')}
+function setupFilters(){
+  $('#title').textContent=M.title;$('#asof').textContent=M.data_as_of;
+  opts($('#fYear'),[['2024','2567'],['2025','2568']],'ทั้ง 2 ปี');
+  const regions=[...new Set(M.stores.map(s=>s.region))].filter(r=>r!=='ไม่ทราบ');
+  opts($('#fRegion'),regions.map(r=>[r,r]),'ทุกภาค');
+  fillStores();opts($('#fChan'),M.channels.map((c,i)=>[i,c]),'ทุกช่องทาง');
+  opts($('#fCat'),M.categories.map((c,i)=>[i,c]),'ทุกหมวด');opts($('#fSeg'),M.segments.map((c,i)=>[i,c]),'ทุกกลุ่ม');
+  const map={fYear:'year',fRegion:'region',fStore:'store',fChan:'chan',fCat:'cat',fSeg:'seg'};
+  for(const[id,k] of Object.entries(map))$('#'+id).onchange=e=>{F[k]=e.target.value;if(k==='region'){F.store='';fillStores()}render()};
+  $('#reset').onclick=resetFilters;
+}
+function fillStores(){opts($('#fStore'),M.stores.map((s,i)=>[i,s]).filter(([i,s])=>s.store_id!=='UNKNOWN'&&(!F.region||s.region===F.region)).map(([i,s])=>[i,s.store_id+' '+s.store_name.replace('สยามมาร์ท ','')]),'ทุกสาขา');$('#fStore').value=F.store}
+function resetFilters(){for(const k in F)F[k]='';$$('.filters select').forEach(s=>s.value='');fillStores();render()}
+function pred(o={}){const f={...F,...o};
+  return r=>(!f.year||M.yearOf[r.m]==f.year)&&(!f.region||M.regionOf[r.s]===f.region)&&(f.store===''||r.s==f.store)&&(f.chan===''||r.c==f.chan)&&(f.seg===''||r.g==f.seg)&&(f.cat===''||r.k===undefined||r.k==f.cat)}
+function fsumText(){const p=[];if(F.year)p.push('ปี '+BE(F.year));if(F.region)p.push(F.region);if(F.store!=='')p.push(M.stores[F.store].store_name);
+  if(F.chan!=='')p.push(M.channels[F.chan]);if(F.cat!=='')p.push(M.categories[F.cat]);if(F.seg!=='')p.push(M.segments[F.seg]);
+  return p.length?'กำลังกรอง: '+p.join(' · '):'แสดงข้อมูลทั้งหมด (ยังไม่กรอง)'}
+/* aggregation: orders มาจาก ocube เมื่อไม่ได้กรองหมวด (บิลหนึ่งมีหลายหมวด) */
+function agg(keyFn,o={}){const p=pred(o),out=new Map();
+  for(const r of CUBE)if(p(r)){const k=keyFn(r);let a=out.get(k);if(!a)out.set(k,a={net:0,gross:0,disc:0,cogs:0,units:0,orders:0,ret:0});
+    a.net+=r.net;a.gross+=r.gross;a.disc+=r.disc;a.cogs+=r.cogs;a.units+=r.units;a.ret+=r.ret;}
+  const catF=(o.cat!==undefined?o.cat:F.cat);
+  if(catF===''){for(const r of OCUBE)if(p(r)){const k=keyFn(r);if(k===undefined)continue;const a=out.get(k);if(a)a.orders+=r.orders}}
+  else{for(const r of CUBE)if(p(r)){const a=out.get(keyFn(r));if(a)a.orders+=r.orders}}
+  for(const a of out.values()){a.gp=a.net-a.cogs;a.gm=a.net?a.gp/a.net:null;a.dr=a.gross?a.disc/a.gross:null;a.aov=a.orders?a.net/a.orders:null;a.ipb=a.orders?a.units/a.orders:null}
+  return out}
+const one=(o={})=>agg(()=>'x',o).get('x');
+
+/* ---------------- charts (SVG) ---------------- */
+function niceMax(v){if(v<=0)return 1;const p=10**Math.floor(Math.log10(v)),n=v/p;return(n<=1?1:n<=2?2:n<=5?5:10)*p}
+function legend(items){return'<div class="legend">'+items.map(([l,c])=>'<span><i style="background:'+c+'"></i>'+esc(l)+'</span>').join('')+'</div>'}
+function lineChart({labels,series,yfmt=kfmt,ytitle='',h=260,zero=true}){
+  const W=760,H=h,L=58,R=12,T=12,B=34,iw=W-L-R,ih=H-T-B;const vals=series.flatMap(s=>s.data).filter(v=>v!=null);
+  if(!vals.length)return emptyBox();let mx=niceMax(Math.max(...vals)),mn=zero?0:Math.min(0,...vals);if(mn<0)mn=-niceMax(-mn);
+  const x=i=>L+(labels.length<2?iw/2:i*iw/(labels.length-1)),y=v=>T+ih-(v-mn)/(mx-mn)*ih;let g='';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#E6EBF0"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" font-size="11" text-anchor="end" fill="#4F5B66">'+yfmt(v)+'</text>'}
+  const step=Math.ceil(labels.length/12);labels.forEach((l,i)=>{if(i%step===0)g+='<text x="'+x(i)+'" y="'+(H-14)+'" font-size="11" text-anchor="middle" fill="#4F5B66">'+esc(l)+'</text>'});
+  for(const s of series){const pts=s.data.map((v,i)=>v==null?null:[x(i),y(v)]);let d='',pen=false;pts.forEach(p=>{if(!p){pen=false;return}d+=(pen?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);pen=true});
+    g+='<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||2.2)+'"'+(s.dash?' stroke-dasharray="5 4"':'')+'/>';
+    pts.forEach((p,i)=>{if(p)g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+s.color+'"><title>'+esc(s.name+' · '+labels[i]+': '+yfmt(s.data[i]))+'</title></circle>'})}
+  if(mn<0)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#16202B" stroke-width="1"/>';
+  return legend(series.map(s=>[s.name,s.color]))+'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(ytitle)+'">'+g+'<text x="4" y="10" font-size="11" fill="#4F5B66">'+esc(ytitle)+'</text></svg>'}
+function barChart({cats,series,xfmt=kfmt,xtitle='',labelFmt,rowH=30,sym=false}){
+  const n=cats.length;if(!n)return emptyBox();const W=760,L=150,R=70,T=8,B=30,bh=Math.min(22,(rowH-6)/series.length),H=T+B+n*rowH;
+  const vals=series.flatMap(s=>s.data).filter(v=>v!=null);let mx=niceMax(Math.max(0,...vals)),mn=Math.min(0,...vals);mn=mn<0?-niceMax(-mn):0;if(sym){const a=Math.max(mx,-mn);mx=a;mn=-a}
+  const iw=W-L-R,x=v=>L+(v-mn)/(mx-mn)*iw;let g='';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;g+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#E6EBF0"/><text x="'+x(v)+'" y="'+(H-B+15)+'" font-size="11" text-anchor="middle" fill="#4F5B66">'+xfmt(v)+'</text>'}
+  cats.forEach((c,i)=>{const y0=T+i*rowH+(rowH-bh*series.length)/2;g+='<text x="'+(L-8)+'" y="'+(T+i*rowH+rowH/2+4)+'" font-size="12" text-anchor="end" fill="#16202B">'+esc(c)+'</text>';
+    series.forEach((s,j)=>{const v=s.data[i];if(v==null)return;const a=x(Math.min(0,v)),b=x(Math.max(0,v)),col=typeof s.color==='function'?s.color(v,i):s.color;
+      g+='<rect x="'+a+'" y="'+(y0+j*bh)+'" width="'+Math.max(1,b-a)+'" height="'+(bh-2)+'" fill="'+col+'" rx="2"><title>'+esc(c+' · '+s.name+': '+(labelFmt||xfmt)(v))+'</title></rect>'+
+      '<text x="'+(v<0?a-4:b+4)+'" y="'+(y0+j*bh+bh/2+3)+'" font-size="11" text-anchor="'+(v<0?'end':'start')+'" fill="#16202B">'+(labelFmt||xfmt)(v)+'</text>'})});
+  g+='<line x1="'+x(0)+'" x2="'+x(0)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#16202B"/>';
+  return(series.length>1?legend(series.map(s=>[s.name,typeof s.color==='string'?s.color:C.teal])):'')+'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(xtitle)+'">'+g+'<text x="'+(L+iw/2)+'" y="'+(H-2)+'" font-size="11" text-anchor="middle" fill="#4F5B66">'+esc(xtitle)+'</text></svg>'}
+function stack100({cats,parts,colors}){const W=760,L=150,R=10,rowH=30,H=8+cats.length*rowH+24,iw=W-L-R;let g='';
+  cats.forEach((c,i)=>{const row=parts.map(p=>p.data[i]||0),tot=row.reduce((a,b)=>a+b,0)||1;let x0=L;g+='<text x="'+(L-8)+'" y="'+(8+i*rowH+19)+'" font-size="12" text-anchor="end">'+esc(c)+'</text>';
+    row.forEach((v,j)=>{const w=v/tot*iw;g+='<rect x="'+x0+'" y="'+(8+i*rowH+4)+'" width="'+w+'" height="'+(rowH-8)+'" fill="'+colors[j]+'"><title>'+esc(c+' · '+parts[j].name+': '+pct(v/tot))+'</title></rect>';
+      if(w>34)g+='<text x="'+(x0+w/2)+'" y="'+(8+i*rowH+19)+'" font-size="10.5" text-anchor="middle" fill="#fff">'+(v/tot*100).toFixed(0)+'%</text>';x0+=w})});
+  for(let i=0;i<=4;i++)g+='<text x="'+(L+iw*i/4)+'" y="'+(H-6)+'" font-size="11" text-anchor="middle" fill="#4F5B66">'+(i*25)+'%</text>';
+  return legend(parts.map((p,j)=>[p.name,colors[j]]))+'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img">'+g+'</svg>'}
+function emptyBox(){return'<div class="empty"><b>ไม่พบข้อมูลตามตัวกรองที่เลือก</b>ลองเลือกปี/ช่องทาง/หมวดอื่น หรือ <a href="#" onclick="resetFilters();return false">ล้างตัวกรองทั้งหมด</a></div>'}
+
+/* ---------------- sortable / searchable / exportable table ---------------- */
+const TB={};
+function tableBox(id,cols,rows,{search=true,title=''}={}){TB[id]={cols,rows,sort:null,dir:1,q:''};
+  return'<div class="tbar">'+(search?'<input placeholder="ค้นหาในตาราง…" aria-label="ค้นหา" oninput="tbQ(\''+id+'\',this.value)">':'<span style="flex:1"></span>')+
+  '<button class="btn ghost" onclick="tbCSV(\''+id+'\',\''+esc(title||id)+'\')">ส่งออก CSV</button><small id="'+id+'_n"></small></div><div class="wrap"><table id="'+id+'"></table></div>'}
+function tbDraw(id){const t=TB[id],el=document.getElementById(id);if(!el)return;let rows=t.rows;
+  if(t.q){const q=t.q.toLowerCase();rows=rows.filter(r=>t.cols.some(c=>String(c.f?c.f(r[c.k]):r[c.k]).toLowerCase().includes(q)))}
+  if(t.sort!=null){const k=t.cols[t.sort].k;rows=[...rows].sort((a,b)=>{const x=a[k],y=b[k];return(x==null)-(y==null)||(x<y?-1:x>y?1:0)*t.dir})}
+  el.innerHTML='<tr>'+t.cols.map((c,i)=>'<th class="'+(c.n?'n':'')+'" onclick="tbS(\''+id+'\','+i+')" title="คลิกเพื่อเรียง">'+esc(c.l)+(t.sort===i?(t.dir>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr>'+
+   (rows.length?rows.map(r=>'<tr>'+t.cols.map(c=>{const v=c.f?c.f(r[c.k]):r[c.k];const st=c.style?c.style(r[c.k]):'';return'<td class="'+(c.n?'n':'')+'" style="'+st+'">'+(c.html?v:esc(v))+'</td>'}).join('')+'</tr>').join(''):
+   '<tr><td colspan="'+t.cols.length+'"><div class="empty"><b>ไม่พบแถวที่ตรงกับคำค้น</b>ลองคำอื่น หรือลบคำค้นเพื่อดูทั้งหมด</div></td></tr>');
+  const n=document.getElementById(id+'_n');if(n)n.textContent=rows.length+' แถว';t.view=rows}
+function tbS(id,i){const t=TB[id];t.dir=t.sort===i?-t.dir:(t.cols[i].n?-1:1);t.sort=i;tbDraw(id)}
+let qT;function tbQ(id,v){clearTimeout(qT);qT=setTimeout(()=>{TB[id].q=v;tbDraw(id)},150)}
+function tbCSV(id,name){const t=TB[id],rows=t.view||t.rows,q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const meta=['# '+M.title,'# '+M.data_as_of+' · '+M.version,'# '+fsumText()];
+  const body=[t.cols.map(c=>q(c.l)).join(','),...rows.map(r=>t.cols.map(c=>q(typeof r[c.k]==='number'?+r[c.k].toFixed(4):r[c.k])).join(','))];
+  const blob=new Blob(['﻿'+meta.join('\r\n')+'\r\n'+body.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='siammart_'+name+'.csv';a.click()}
+
+/* ---------------- pages ---------------- */
+const PAGES=[['home','ภาพรวม'],['q1','1 ยอดขาย-กำไร'],['q2','2 ช่องทาง'],['q3','3 สาขาผิดปกติ'],['q4','4 โปรโมชัน'],['q5','5 กลุ่มลูกค้า'],['eda','สำรวจข้อมูล'],['quality','คุณภาพข้อมูล'],['dict','พจนานุกรมข้อมูล'],['help','วิธีใช้']];
+const NOFILTER={eda:1,quality:1,dict:1,help:1};
+function route(){const id=(location.hash||'#home').slice(1);cur=PAGES.some(p=>p[0]===id)?id:'home';render()}
+let cur='home';window.onhashchange=route;
+function go(id){location.hash=id}
+$('#help').onclick=()=>go('help');
+function wsn(w,s,n){return'<div class="wsn"><p><b>What:</b> '+w+'</p><p><b>So what:</b> '+s+'</p><p><b>Now what:</b> '+n+'</p></div>'}
+function card(title,sub,body,extra=''){return'<section class="card"'+extra+'><h3>'+title+'</h3>'+(sub?'<p class="sub">'+sub+'</p>':'')+body+'</section>'}
+const yoyCls=v=>v==null?'':v>=0?'up':'down';
+function render(){const t0=performance.now();
+  $('#tabs').innerHTML=PAGES.map(([id,l])=>'<button class="'+(id===cur?'on':'')+'" onclick="go(\''+id+'\')" aria-current="'+(id===cur?'page':'false')+'">'+l+'</button>').join('');
+  $('#crumb').innerHTML=cur==='home'?'หน้าแรก':'<a onclick="go(\'home\')">หน้าแรก</a> › '+PAGES.find(p=>p[0]===cur)[1];
+  $('#filters').classList.toggle('hide',!!NOFILTER[cur]);$('#fsum').textContent=fsumText();
+  const base=one();let html;
+  if(!base||!base.units&&!base.net)html='<h2>'+PAGES.find(p=>p[0]===cur)[1]+'</h2>'+emptyBox();
+  else html=({home:pHome,q1:pQ1,q2:pQ2,q3:pQ3,q4:pQ4,q5:pQ5,eda:pEDA,quality:pQuality,dict:pDict,help:pHelp})[cur]();
+  $('#main').innerHTML=html;Object.keys(TB).forEach(tbDraw);
+  perf.render=performance.now()-t0;
+  $('#foot').innerHTML='ที่มา: '+esc(M.source)+' · '+esc(M.data_as_of)+' · '+esc(M.version)+'<br>'+esc(M.note)+' · ตัวเลขทุกจุดคำนวณจากชุดข้อมูลเดียวกัน (ยอดรวมควบคุม 2567 = 7,146,457.10 / 2568 = 7,123,225.50 บาท)<br>'+
+   'ประสิทธิภาพ: โหลดข้อมูล '+perf.load.toFixed(0)+' ms · อัปเดตหน้า/ตัวกรองล่าสุด '+perf.render.toFixed(0)+' ms';
+  window.scrollTo({top:0})}
+
+function kpiRow(){const y=F.year,cur_=one(),prev=y?one({year:String(+y-1)}):null,a25=one({year:'2025'}),a24=one({year:'2024'});
+  const cmp=y==='2025'?[cur_,prev]:y===''?[a25,a24]:[cur_,null];const ch=(k)=>cmp[1]&&cmp[1][k]?cmp[0][k]/cmp[1][k]-1:null;
+  const lab=y==='2025'||y===''?'เทียบ 2567':'ปี 2567 (ปีแรกของข้อมูล ไม่มีปีก่อนให้เทียบ)';const V=cmp[0];
+  const k=[['ยอดขายสุทธิ',kfmt(V.net)+' ฿','net'],['กำไรขั้นต้น',kfmt(V.gp)+' ฿','gp'],['อัตรากำไรขั้นต้น',pct(V.gm),'gm',true],['อัตราส่วนลด',pct(V.dr),'dr',true],['จำนวนบิล',fmt(V.orders),'orders'],['ยอดเฉลี่ยต่อบิล',fmt(V.aov)+' ฿','aov']];
+  if(!V)return emptyBox();
+  return'<p class="sub" style="margin:0">KPI ของปี '+(y?BE(y):'2568 (ปีล่าสุด)')+' · ตัวเลขใต้ KPI = เปลี่ยนแปลงเทียบปีก่อน</p><div class="kpis">'+k.map(([l,v,key,pp])=>{let d='';if(cmp[1]){if(pp){const df=cmp[0][key]-cmp[1][key];d=(df>=0?'+':'')+(df*100).toFixed(1)+' จุด'}else d=spct(ch(key))}
+    const bad=key==='dr'?(cmp[1]&&cmp[0].dr>cmp[1].dr):(cmp[1]&&cmp[0][key]<cmp[1][key]);
+    return'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="d '+(d?(bad?'down':'up'):'')+'">'+(d?d+' '+lab:'<small>'+lab+'</small>')+'</div></div>'}).join('')+'</div>'}
+
+function monthly(o={},key='net'){const a=agg(r=>r.m,o);return M.months.map((_,i)=>a.get(i)?a.get(i)[key]:null)}
+function pHome(){const f=M.facts,q1=f.q1,al=f.q3;const ms=M.months.filter((m,i)=>!F.year||M.yearOf[i]==F.year);
+  const net=monthly(),gp=monthly({},'gp');const idx=M.months.map((m,i)=>i).filter(i=>!F.year||M.yearOf[i]==F.year);
+  return'<h2>ภาพรวม: ยอดขายทรงตัว แต่กำไรขั้นต้นลดลง</h2><p class="lead">KPI ตามตัวกรองด้านบน · คลิกการ์ดสัญญาณเพื่อดูรายละเอียด (1 คลิก)</p>'+kpiRow()+
+  '<div class="grid g3" style="margin-bottom:14px">'+
+  card('','', '<a class="sig bad" onclick="go(\'q1\')"><b>กำไรขั้นต้น '+spct(q1.gp_chg)+'</b> ทั้งที่ยอดขาย '+spct(q1.net_chg)+'<br><small>GM '+pct(q1.gm_2024)+' → '+pct(q1.gm_2025)+' · สาเหตุหลักหมวดของใช้ส่วนตัว</small><br><span class="go">ดูข้อ 1 →</span></a>')+
+  card('','', '<a class="sig" onclick="go(\'q2\')"><b>Online '+spct(f.q2.Online.growth,0)+' · LINE '+spct(f.q2.LINE.growth,0)+'</b><br><small>แต่ GM ต่ำกว่าหน้าร้าน ~5.5 จุด</small><br><span class="go">ดูข้อ 2 →</span></a>')+
+  card('','', '<a class="sig bad" onclick="go(\'q3\')"><b>'+al.filter(a=>a.status.startsWith('ยัง')).length+' สาขายอดตกต่อเนื่อง</b><br><small>'+al.filter(a=>a.status.startsWith('ยัง')).map(a=>a.store_id).join(', ')+' (ขอนแก่น 2 สาขา, ภูเก็ต)</small><br><span class="go">ดูข้อ 3 →</span></a>')+
+  card('','', '<a class="sig warn" onclick="go(\'q4\')"><b>โปรของใช้ส่วนตัวไม่คุ้ม</b><br><small>ส่วนลดเพิ่ม '+kfmt(f.q4.extra_discount)+' ฿ ได้ชิ้นเพิ่ม ~'+fmt(f.q4.extra_units)+' ชิ้น</small><br><span class="go">ดูข้อ 4 →</span></a>')+
+  card('','', '<a class="sig" onclick="go(\'q5\')"><b>Platinum ซื้อ ~2 เท่าของ Silver ต่อบิล</b><br><small>ความถี่เท่ากัน · ลูกค้าทั่วไป 26% ของยอดขาย</small><br><span class="go">ดูข้อ 5 →</span></a>')+
+  card('','', '<a class="sig" onclick="go(\'quality\')"><b>ข้อมูลผ่านเกณฑ์ FK 99.6%</b><br><small>แก้ 24 ประเด็น · บันทึกก่อน-หลังครบ</small><br><span class="go">ดูคุณภาพข้อมูล →</span></a>')+
+  '</div>'+card('ยอดขายสุทธิและกำไรขั้นต้นรายเดือน','หน่วย: บาท · แกน y เริ่มที่ 0 · '+(F.year?'ปี '+BE(F.year):'ม.ค. 2567 – ธ.ค. 2568'),
+   lineChart({labels:idx.map(i=>mLabel(M.months[i])),series:[{name:'ยอดขายสุทธิ',color:C.navy,data:idx.map(i=>net[i])},{name:'กำไรขั้นต้น',color:C.orange,data:idx.map(i=>gp[i])}],ytitle:'บาท'})+
+   wsn('ยอดขายรายเดือนอยู่ระดับเดิม (สูงช่วง พ.ย.–ธ.ค.) แต่เส้นกำไรขั้นต้นลดระดับลงตั้งแต่ ม.ค. 2568','ยอดขายไม่ได้เป็นปัญหา ปัญหาคือ "ขายได้กำไรน้อยลง"','ดูข้อ 1 ว่าหมวดไหนทำกำไรหาย แล้วทบทวนโปรโมชัน (ข้อ 4)'))}
+
+function pQ1(){const a=agg(r=>M.categories[r.k]+'|'+M.yearOf[r.m],{year:''});const cats=M.categories;
+  const rows=cats.map(c=>{const x=a.get(c+'|2024')||{},y=a.get(c+'|2025')||{};return{c,n24:x.net,n25:y.net,g24:x.gp,g25:y.gp,dg:(y.gp||0)-(x.gp||0),d24:x.dr,d25:y.dr,gm24:x.gm,gm25:y.gm}}).sort((p,q)=>p.dg-q.dg);
+  const tot=rows.reduce((s,r)=>s+r.dg,0),pc=rows.find(r=>r.c==='ของใช้ส่วนตัว');const gm=agg(r=>r.m,{year:''});
+  return'<h2>1 ยอดขายสุทธิและกำไรขั้นต้น 2567 → 2568</h2><p class="lead">หน้านี้เทียบ 2 ปีเสมอ (ไม่ใช้ตัวกรองปี) ตัวกรองอื่นใช้ได้</p>'+kpiRow()+
+  '<div class="grid g2">'+card('กำไรขั้นต้นเปลี่ยนไปเท่าไรในแต่ละหมวด','2568 − 2567 · หน่วย: บาท · แดง = ลดลง',
+    barChart({cats:rows.map(r=>r.c),series:[{name:'กำไรเปลี่ยน',data:rows.map(r=>r.dg),color:v=>v<0?C.red:C.teal}],xtitle:'บาท',sym:false})+
+    wsn('รวมทุกหมวดกำไรเปลี่ยน '+fmt(tot)+' บาท'+(pc?' โดยของใช้ส่วนตัว '+fmt(pc.dg)+' บาท':''),'หมวดเดียวอธิบายกำไรที่หายเกือบทั้งหมด หมวดอื่นทรงตัว/โตเล็กน้อย','ตรวจโปรโมชันหมวดของใช้ส่วนตัว (ข้อ 4) ก่อนวางแผนปี 2569'))+
+  card('อัตรากำไรขั้นต้นรายเดือน','GM % = กำไรขั้นต้น ÷ ยอดขายสุทธิ · แกน y เริ่มที่ 0%',
+    lineChart({labels:M.months.map(mLabel),series:[{name:'GM %',color:C.orange,data:M.months.map((_,i)=>gm.get(i)?gm.get(i).gm:null)}],yfmt:v=>(v*100).toFixed(0)+'%',ytitle:'GM %'})+
+    wsn('GM ลดลงเป็นขั้นบันไดตั้งแต่ ม.ค. 2568 และค้างอยู่ระดับใหม่ทั้งปี','เป็นการเปลี่ยนเชิงนโยบาย (ส่วนลด) ไม่ใช่ฤดูกาล','ตั้งเป้า GM กลับสู่ ≥27% โดยคุมส่วนลด'))+'</div>'+
+  card('ตารางเปรียบเทียบตามหมวด','คลิกหัวคอลัมน์เพื่อเรียง · ส่งออก CSV ได้',tableBox('t_q1',[{k:'c',l:'หมวด'},{k:'n24',l:'ยอดขาย 2567',n:1,f:fmt},{k:'n25',l:'ยอดขาย 2568',n:1,f:fmt},{k:'g24',l:'กำไร 2567',n:1,f:fmt},{k:'g25',l:'กำไร 2568',n:1,f:fmt},{k:'dg',l:'กำไรเปลี่ยน',n:1,f:fmt,style:v=>v<0?'color:#B3261E':''},{k:'gm24',l:'GM 2567',n:1,f:pct},{k:'gm25',l:'GM 2568',n:1,f:pct},{k:'d24',l:'ส่วนลด 2567',n:1,f:pct},{k:'d25',l:'ส่วนลด 2568',n:1,f:pct}],rows,{title:'q1_category'}),' style="margin-top:14px"')}
+
+function pQ2(){const a=agg(r=>r.c+'|'+M.yearOf[r.m],{year:''});const ch=M.channels.map((c,i)=>{const x=a.get(i+'|2024')||{},y=a.get(i+'|2025')||{};return{c,n24:x.net,n25:y.net,gr:x.net?y.net/x.net-1:null,gm25:y.gm,gm24:x.gm,dr25:y.dr,gp25:y.gp,dgp:(y.gp||0)-(x.gp||0)}});
+  const mch=M.channels.map((c,i)=>monthly({chan:String(i),year:''}));const yi=M.months.map((_,i)=>i).filter(i=>!F.year||M.yearOf[i]==F.year);
+  return'<h2>2 ช่องทางไหนควรลงทุนเพิ่ม</h2><p class="lead">พิจารณาทั้งการเติบโต (2568 เทียบ 2567) และอัตรากำไรขั้นต้น</p>'+
+  '<div class="grid g2">'+card('การเติบโตของยอดขาย 2568 เทียบ 2567','หน่วย: % · แกนเริ่มที่ 0',barChart({cats:ch.map(r=>r.c),series:[{name:'โต',data:ch.map(r=>r.gr),color:v=>v<0?C.red:C.teal}],xfmt:v=>(v*100).toFixed(0)+'%',xtitle:'% เปลี่ยนแปลง'}))+
+   card('อัตรากำไรขั้นต้นแต่ละช่องทาง','GM % · เทา = 2567, เขียว = 2568',barChart({cats:ch.map(r=>r.c),series:[{name:'2567',data:ch.map(r=>r.gm24),color:C.light},{name:'2568',data:ch.map(r=>r.gm25),color:C.teal}],xfmt:v=>(v*100).toFixed(0)+'%',xtitle:'GM %'}))+'</div>'+
+  card('ยอดขายรายเดือนแยกช่องทาง','หน่วย: บาท · แกน y เริ่มที่ 0',lineChart({labels:yi.map(i=>mLabel(M.months[i])),series:M.channels.map((c,j)=>({name:c,color:[C.navy,C.teal,C.orange][j],data:yi.map(i=>mch[j][i])})),ytitle:'บาท'}),' style="margin-top:14px"')+
+  wsn('Online '+spct(ch[1].gr,0)+', LINE '+spct(ch[2].gr,0)+', หน้าร้าน '+spct(ch[0].gr,0)+' · GM ปี 2568: หน้าร้าน '+pct(ch[0].gm25)+' vs Online '+pct(ch[1].gm25)+' (ส่วนลด Online '+pct(ch[1].dr25)+')',
+   'Online โตเร็วและเพิ่มกำไรเป็นตัวเงินมากที่สุด แต่กำไรต่อบาทต่ำกว่าเพราะส่วนลดหนัก; ยอดหน้าร้านที่ลดอาจย้ายไปออนไลน์',
+   'ลงทุน Online (ระบบ/การตลาด) พร้อมตั้งเพดานส่วนลด ≤10% · ข้อจำกัด: ไม่มีค่าขนส่ง/ค่าแพลตฟอร์มในข้อมูล')+
+  card('ตารางช่องทาง','',tableBox('t_q2',[{k:'c',l:'ช่องทาง'},{k:'n24',l:'ยอดขาย 2567',n:1,f:fmt},{k:'n25',l:'ยอดขาย 2568',n:1,f:fmt},{k:'gr',l:'โต',n:1,f:spct},{k:'gm24',l:'GM 2567',n:1,f:pct},{k:'gm25',l:'GM 2568',n:1,f:pct},{k:'dr25',l:'ส่วนลด 2568',n:1,f:pct},{k:'dgp',l:'กำไรเพิ่ม',n:1,f:fmt}],ch,{search:false,title:'q2_channel'}),' style="margin-top:14px"')}
+
+function pQ3(){const p=pred({year:'',store:''});const per=new Map();
+  for(const r of OCUBE.length&&F.cat===''?OCUBE:CUBE)if(p(r)){let a=per.get(r.s);if(!a)per.set(r.s,a=new Array(24).fill(0));a[r.m]+=r.net}
+  const rows=[];for(const[s,a]of per){const st=M.stores[s];if(st.store_id==='UNKNOWN')continue;const r3=a.map((v,i)=>i<2?null:a[i]+a[i-1]+a[i-2]);
+    const y=[];for(let m=12;m<24;m++)y.push(r3[m-12]?r3[m]/r3[m-12]-1:null);let run=0,since=null;y.forEach((v,i)=>{run=v!=null&&v<=-.15?run+1:0;if(run>=3&&since==null)since=Math.max(0,i-4)});
+    const h224=a.slice(6,12).reduce((x,z)=>x+z,0),h225=a.slice(18,24).reduce((x,z)=>x+z,0),t24=a.slice(0,12).reduce((x,z)=>x+z,0),t25=a.slice(12).reduce((x,z)=>x+z,0);
+    rows.push({id:st.store_id,name:st.store_name.replace('สยามมาร์ท ',''),region:st.region,type:st.store_type,y,yoy:t24?t25/t24-1:null,h2:h224?h225/h224-1:null,last:y[11],
+      flag:since!=null?(y.slice(-2).some(v=>v<=-.15)?'ติดตาม':'ฟื้นแล้ว'):'ปกติ',since:since!=null?thM[since]+' 68':'-'})}
+  if(!rows.length)return'<h2>3 สาขาผิดปกติ</h2>'+emptyBox();rows.sort((a,b)=>(a.flag==='ติดตาม'?0:a.flag==='ฟื้นแล้ว'?1:2)-(b.flag==='ติดตาม'?0:b.flag==='ฟื้นแล้ว'?1:2)||a.h2-b.h2);
+  const col=v=>{if(v==null)return'';const x=Math.max(-.5,Math.min(.5,v));return x<0?'background:rgba(179,38,30,'+(-x*1.6).toFixed(2)+');color:'+(x<-.3?'#fff':'#16202B'):'background:rgba(11,122,124,'+(x*1.4).toFixed(2)+');color:'+(x>.35?'#fff':'#16202B')};
+  const heat='<div class="wrap" style="max-height:560px"><table class="heat"><tr><th>สาขา</th><th>สถานะ</th>'+thM.map(m=>'<th>'+m+'</th>').join('')+'</tr>'+rows.map(r=>'<tr><td style="text-align:left">'+esc(r.id+' '+r.name)+'</td><td>'+(r.flag==='ติดตาม'?'<span class="pill">ติดตาม</span>':r.flag==='ฟื้นแล้ว'?'<span class="pill ok">ฟื้นแล้ว</span>':'')+'</td>'+r.y.map(v=>'<td style="'+col(v)+'" title="'+(v==null?'':spct(v))+'">'+(v==null?'':(v*100).toFixed(0))+'</td>').join('')+'</tr>').join('')+'</table></div>';
+  const fl=rows.filter(r=>r.flag==='ติดตาม');
+  return'<h2>3 สาขาที่ผู้จัดการภาคควรติดตาม</h2><p class="lead">เกณฑ์: ยอดขาย 3 เดือนล่าสุดต่ำกว่าช่วงเดียวกันปีก่อน ≥15% ติดกันอย่างน้อย 3 เดือน (ใช้ค่าเลื่อน 3 เดือนเพราะข้อมูลสุ่มรายเดือนแกว่งมาก) · เลือก "ภาค" ด้านบนเพื่อดูเฉพาะภาคของคุณ</p>'+
+  '<div class="grid">'+card('ยอดขายครึ่งปีหลัง 2568 เทียบ 2567 รายสาขา','หน่วย: % · แดง = ลดลง · เรียงจากแย่สุด',barChart({cats:[...rows].sort((a,b)=>a.h2-b.h2).map(r=>r.id+' '+r.name),series:[{name:'H2 YoY',data:[...rows].sort((a,b)=>a.h2-b.h2).map(r=>r.h2),color:v=>v<-.15?C.red:v<0?'#E59A93':C.teal}],xfmt:v=>(v*100).toFixed(0)+'%',xtitle:'% เปลี่ยน ก.ค.–ธ.ค. 2568 เทียบ 2567',rowH:22}))+
+  card('แผนที่ความร้อน: ยอดขาย 3 เดือนเลื่อน YoY (%) รายเดือน ปี 2568','แดงเข้ม = ตกมาก · เขียว = โต · ตัวเลข = %',heat)+'</div>'+
+  wsn(fl.length?fl.map(r=>r.id+' '+r.name+' (เริ่ม '+r.since+', H2 '+spct(r.h2,0)+')').join(' · '):'ไม่มีสาขาที่เข้าเกณฑ์ภายใต้ตัวกรองนี้',
+   'สาขาขอนแก่น 2 แห่งตกพร้อมกันตั้งแต่กลางปี บ่งชี้ปัจจัยในพื้นที่ ไม่ใช่ปัญหาของเครือ (ทั้งเครือแต่ละเดือนเปลี่ยนไม่เกิน ±7%)',
+   'ผู้จัดการภาคอีสาน/ใต้ ลงพื้นที่สาขาที่ติดธงภายใน ม.ค. 2569 ตรวจคู่แข่ง สต็อก และพนักงาน แล้วรายงานกลับ')+
+  card('ตารางสาขา','ค้นหาชื่อสาขา/ภาค · เรียงได้ทุกคอลัมน์',tableBox('t_q3',[{k:'id',l:'รหัส'},{k:'name',l:'สาขา'},{k:'region',l:'ภาค'},{k:'type',l:'รูปแบบ'},{k:'yoy',l:'ทั้งปี YoY',n:1,f:spct},{k:'h2',l:'ครึ่งปีหลัง YoY',n:1,f:spct,style:v=>v<-.15?'color:#B3261E;font-weight:700':''},{k:'last',l:'3 เดือนล่าสุด YoY',n:1,f:spct},{k:'since',l:'เริ่มผิดปกติ'},{k:'flag',l:'สถานะ'}],rows,{title:'q3_store'}),' style="margin-top:14px"')}
+
+function pQ4(){const a=agg(r=>M.categories[r.k]+'|'+M.yearOf[r.m],{year:''});
+  const rows=M.categories.map(c=>{const x=a.get(c+'|2024')||{},y=a.get(c+'|2025')||{};return{c,d24:x.dr,d25:y.dr,u24:x.units,u25:y.units,ug:x.units?y.units/x.units-1:null,gm24:x.gm,gm25:y.gm,dgp:(y.gp||0)-(x.gp||0),disc25:y.disc}});
+  const f=M.facts.q4;
+  return'<h2>4 ส่วนลดและโปรโมชันคุ้มค่าหรือไม่</h2><p class="lead">เทียบ 2567 กับ 2568 แยกหมวดสินค้า · ตัวกรองช่องทาง/สาขา/กลุ่มลูกค้าใช้ได้</p>'+
+  '<div class="grid g2">'+card('อัตราส่วนลดแต่ละหมวด','ส่วนลด ÷ ยอดขายก่อนลด · เทา = 2567, ส้ม = 2568',barChart({cats:rows.map(r=>r.c),series:[{name:'2567',data:rows.map(r=>r.d24),color:C.light},{name:'2568',data:rows.map(r=>r.d25),color:C.orange}],xfmt:v=>(v*100).toFixed(0)+'%',xtitle:'อัตราส่วนลด'}))+
+  card('จำนวนชิ้นที่ขายได้เพิ่มขึ้น 2568 เทียบ 2567','หน่วย: % · หมวดที่ลดหนักควรโตมากกว่าชัดเจน ถ้าโปรได้ผล',barChart({cats:rows.map(r=>r.c),series:[{name:'ชิ้นโต',data:rows.map(r=>r.ug),color:v=>C.teal}],xfmt:v=>(v*100).toFixed(1)+'%',xtitle:'% จำนวนชิ้นเปลี่ยน'}))+'</div>'+
+  wsn('ของใช้ส่วนตัวลดราคาเฉลี่ย ~20% ทั้งปี (เดิม ~4%) จำนวนชิ้นโต '+spct(f.units_growth_pc)+' เทียบหมวดอื่นที่โตเอง '+spct(f.units_growth_base)+' → ส่วนเพิ่มจากโปรราว '+fmt(f.extra_units)+' ชิ้น',
+   'จ่ายส่วนลดเพิ่ม '+fmt(f.extra_discount)+' บาท แต่กำไรหมวดนี้หายสุทธิ '+fmt(-f.gp_loss)+' บาท → โปรไม่คุ้ม; ภายในหมวดเดียวกัน ส่วนลด +1 จุด ทำ GM −0.79 จุด',
+   'ฝ่ายการตลาดยกเลิกการลดทั้งหมวดตั้งแต่ ม.ค. 2569 เปลี่ยนเป็นโปรเฉพาะสินค้า/เฉพาะสมาชิก และเพดาน ≤10% ในหมวด GM ต่ำ (อาหารสด เครื่องดื่ม) · ข้อจำกัด: ไม่มีกลุ่มควบคุม ใช้หมวดอื่นแทน')+
+  card('ตารางผลของส่วนลด','',tableBox('t_q4',[{k:'c',l:'หมวด'},{k:'d24',l:'ส่วนลด 2567',n:1,f:pct},{k:'d25',l:'ส่วนลด 2568',n:1,f:pct},{k:'u24',l:'ชิ้น 2567',n:1,f:fmt},{k:'u25',l:'ชิ้น 2568',n:1,f:fmt},{k:'ug',l:'ชิ้นโต',n:1,f:spct},{k:'gm24',l:'GM 2567',n:1,f:pct},{k:'gm25',l:'GM 2568',n:1,f:pct},{k:'dgp',l:'กำไรเปลี่ยน',n:1,f:fmt,style:v=>v<0?'color:#B3261E':''}],rows,{search:false,title:'q4_promo'}),' style="margin-top:14px"')}
+
+function pQ5(){const a=agg(r=>r.g);const segs=M.segments.map((s,i)=>({s,i,...(a.get(i)||{})})).filter(r=>r.net);const tot=segs.reduce((x,r)=>x+r.net,0);segs.forEach(r=>r.share=r.net/tot);
+  const y=agg(r=>r.g+'|'+M.yearOf[r.m],{year:''});segs.forEach(r=>{const p=y.get(r.i+'|2024'),q=y.get(r.i+'|2025');r.gr=p&&q?q.net/p.net-1:null});
+  const mix=agg(r=>r.g+'|'+r.k,{cat:''});const show=segs.filter(r=>r.s!=='ไม่พบในทะเบียน');
+  const pal=[C.navy,C.teal,C.orange,'#6B4C9A','#4F7A28','#8C97A3'];
+  return'<h2>5 ลูกค้าแต่ละกลุ่มซื้อต่างกันอย่างไร</h2><p class="lead">ระดับสมาชิก (Platinum/Gold/Silver) และลูกค้าทั่วไป (ไม่ใช้บัตร)</p>'+
+  '<div class="grid g2">'+card('ยอดเฉลี่ยต่อบิล','หน่วย: บาท/บิล · แกนเริ่มที่ 0',barChart({cats:show.map(r=>r.s),series:[{name:'ยอดต่อบิล',data:show.map(r=>r.aov),color:C.navy}],xfmt:v=>fmt(v),xtitle:'บาท ต่อบิล'}))+
+  card('จำนวนชิ้นต่อบิล','หน่วย: ชิ้น/บิล',barChart({cats:show.map(r=>r.s),series:[{name:'ชิ้นต่อบิล',data:show.map(r=>r.ipb),color:C.teal}],xfmt:v=>v.toFixed(1),xtitle:'ชิ้น ต่อบิล'}))+'</div>'+
+  card('สัดส่วนหมวดสินค้าในตะกร้าของแต่ละกลุ่ม','100% ต่อกลุ่ม (ไม่ใช้ตัวกรองหมวด)',stack100({cats:show.map(r=>r.s),parts:M.categories.map((c,k)=>({name:c,data:show.map(r=>(mix.get(r.i+'|'+k)||{}).net||0)})),colors:pal}),' style="margin-top:14px"')+
+  wsn('Platinum ซื้อ '+fmt((segs.find(r=>r.s==='Platinum')||{}).aov)+' บาท/บิล ('+((segs.find(r=>r.s==='Platinum')||{}).ipb||0).toFixed(1)+' ชิ้น) เทียบ Silver '+fmt((segs.find(r=>r.s==='Silver')||{}).aov)+' บาท · สัดส่วนหมวดแทบเท่ากันทุกกลุ่ม',
+   'ความต่างคือ "ขนาดตะกร้า" ไม่ใช่ "สิ่งที่ซื้อ" หรือความถี่ (ราว 6 บิล/คน ใน 2 ปีทุกระดับ) และส่วนลดเท่ากันทุกกลุ่ม = โปรไม่ได้เจาะกลุ่ม',
+   'ฝ่ายสมาชิก (Q1/2569): สิทธิ์ตามยอดต่อบิลเพื่อดัน Silver → Gold, ชวนลูกค้าทั่วไป (26% ของยอดขาย) สมัครสมาชิก ณ จุดชำระเงิน, ใช้โปรเฉพาะสมาชิกแทนลดทั้งหมวด')+
+  card('ตารางกลุ่มลูกค้า','',tableBox('t_q5',[{k:'s',l:'กลุ่ม'},{k:'share',l:'สัดส่วนยอดขาย',n:1,f:pct},{k:'net',l:'ยอดขาย',n:1,f:fmt},{k:'orders',l:'บิล',n:1,f:fmt},{k:'aov',l:'ยอดต่อบิล',n:1,f:fmt},{k:'ipb',l:'ชิ้นต่อบิล',n:1,f:v=>v==null?'–':v.toFixed(1)},{k:'gm',l:'GM',n:1,f:pct},{k:'dr',l:'ส่วนลด',n:1,f:pct},{k:'gr',l:'โต 67→68',n:1,f:spct}],segs,{search:false,title:'q5_segment'}),' style="margin-top:14px"')}
+
+const FIGS=[['04_hist_order_value_items','การกระจาย: มูลค่าบิลและชิ้นต่อบิล (histogram)'],['05_box_order_value_by_group','การกระจายตามกลุ่ม: boxplot มูลค่าบิลแยกช่องทาง/กลุ่มลูกค้า'],['06_class_balance','สัดส่วนหมวด (class balance)'],['07_trend_monthly_rolling','แนวโน้มเวลา + ค่าเฉลี่ยเคลื่อนที่ 3 เดือน'],['08_corr_heatmap','ความสัมพันธ์ (Spearman) ระดับบิล'],['09_scatter_discount_gm_area','ส่วนลด vs GM% และพื้นที่สาขา vs ยอดขาย'],['10_compare_region_channel','เปรียบเทียบข้ามกลุ่ม: ภาคและช่องทาง'],['11_facet_gender_age','แบ่งชั้น เพศ × ช่วงอายุ'],['12_gp_change_by_category','กำไรขั้นต้นเปลี่ยนตามหมวด'],['13_store_rolling_yoy_heatmap','สาขา × เดือน: 3 เดือนเลื่อน YoY'],['14_segment_basket','ขนาดตะกร้าตามระดับสมาชิก']];
+function pEDA(){return'<h2>สำรวจข้อมูล (EDA)</h2><p class="lead">สถิติสรุปและกราฟจาก <code>src/03_eda.py</code> (ทั้งช่วงข้อมูล ไม่ใช้ตัวกรอง) · ภาพขยายได้โดยคลิก</p>'+
+  card('สถิติสรุปตัวแปรสำคัญ','mean / median / std / IQR / min / P95 / max',tableBox('t_stats',[{k:'variable',l:'ตัวแปร'},{k:'unit',l:'หน่วย'},{k:'n',l:'n',n:1,f:fmt},{k:'mean',l:'mean',n:1,f:v=>fmt(v,2)},{k:'median',l:'median',n:1,f:v=>fmt(v,2)},{k:'std',l:'std',n:1,f:v=>fmt(v,2)},{k:'iqr',l:'IQR',n:1,f:v=>fmt(v,2)},{k:'min',l:'min',n:1,f:v=>fmt(v,2)},{k:'p95',l:'P95',n:1,f:v=>fmt(v,2)},{k:'max',l:'max',n:1,f:v=>fmt(v,2)}],Q.stats,{search:false,title:'summary_stats'}))+
+  '<div class="grid g2" style="margin-top:14px">'+FIGS.map(([f,c])=>'<figure class="card"><a href="outputs/figures/'+f+'.png" target="_blank" rel="noopener"><img loading="lazy" src="outputs/figures/'+f+'.png" alt="'+esc(c)+'" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'empty\',innerHTML:\'<b>โหลดภาพไม่สำเร็จ</b>ลองรีเฟรชหน้า\'}))"></a><figcaption>'+esc(c)+'</figcaption></figure>').join('')+'</div>'}
+
+function pQuality(){const ks=(rows,cols,id,t)=>tableBox(id,cols,rows,{search:false,title:t});
+  return'<h2>คุณภาพข้อมูล: ก่อน → หลังทำความสะอาด</h2><p class="lead">ทุกการแก้ไขมีเหตุผลและตัวอย่างก่อน-หลัง · ไฟล์ต้นฉบับไม่ถูกแก้</p>'+
+  '<div class="grid g2">'+card('ความสัมพันธ์ข้ามตาราง (FK match)','เกณฑ์ ≥ 99%',ks(Q.fk,[{k:'relationship',l:'ความสัมพันธ์'},{k:'before_pct',l:'ก่อน %',n:1},{k:'after_pct',l:'หลัง %',n:1},{k:'pass_99',l:'ผล'}],'t_fk','fk_check'))+
+  card('ข้อมูลซ้ำบนคีย์','',ks(Q.dups,[{k:'table',l:'ตาราง'},{k:'key',l:'คีย์'},{k:'before',l:'ซ้ำก่อน',n:1,f:fmt},{k:'before_pct',l:'% ก่อน',n:1,f:v=>fmt(v,2)},{k:'after',l:'ซ้ำหลัง',n:1,f:fmt}],'t_dup','duplicates'))+'</div>'+
+  card('ค่าว่างในคีย์/ฟีเจอร์สำคัญ (หลังทำความสะอาด)','เกณฑ์: คีย์ ≤ 1% · ฟีเจอร์ ≤ 5% · พร้อมเหตุผล/ผลกระทบ',ks(Q.key_missing,[{k:'field',l:'ฟิลด์'},{k:'missing_pct',l:'% ว่าง',n:1},{k:'note',l:'เหตุผล / ผลกระทบ'}],'t_km','key_missing'),' style="margin-top:14px"')+
+  card('Outliers (IQR 1.5 + กฎธุรกิจ)','',ks(Q.outliers,[{k:'variable',l:'ตัวแปร'},{k:'lower',l:'ขอบล่าง',n:1},{k:'upper',l:'ขอบบน',n:1},{k:'n_outside_before',l:'นอกขอบ ก่อน',n:1,f:fmt},{k:'n_outside_after',l:'นอกขอบ หลัง',n:1,f:fmt},{k:'max_before',l:'max ก่อน',n:1,f:fmt},{k:'max_after',l:'max หลัง',n:1,f:fmt},{k:'business_rule',l:'กฎธุรกิจ'}],'t_out','outliers')+
+   '<figure style="margin-top:10px"><img loading="lazy" src="outputs/figures/03_outliers_before_after.png" alt="boxplot ก่อน-หลัง"><figcaption>boxplot ก่อน-หลัง (แกน symlog แจ้งในภาพ)</figcaption></figure>',' style="margin-top:14px"')+
+  card('Reconciliation: ยอดรวมแต่ละขั้น','ใช้ตรวจว่าตัวเลขหลังทำความสะอาดไม่ผิดเพี้ยนไร้เหตุผล',ks(Q.reconciliation,[{k:'step',l:'ขั้น'},{k:'rows',l:'แถว',n:1,f:fmt},{k:'net_sales',l:'ยอดขายสุทธิ',n:1,f:v=>fmt(v,2)},{k:'note',l:'หมายเหตุ'}],'t_rec','reconciliation'),' style="margin-top:14px"')+
+  '<div class="grid g2" style="margin-top:14px"><figure class="card"><img loading="lazy" src="outputs/figures/01_missing_by_column_before.png" alt="ค่าว่างต่อคอลัมน์"><figcaption>% ค่าว่างต่อคอลัมน์ (ข้อมูลดิบ)</figcaption></figure><figure class="card"><img loading="lazy" src="outputs/figures/02_missing_pattern.png" alt="รูปแบบการขาดร่วม"><figcaption>รูปแบบการขาดร่วมกัน</figcaption></figure></div>'+
+  card('บันทึกการทำความสะอาด (cleaning log)','24 ขั้น · ค้นหาได้',tableBox('t_log',[{k:'step',l:'#',n:1},{k:'table',l:'ตาราง'},{k:'issue',l:'ปัญหา'},{k:'rows_affected',l:'แถว',n:1,f:fmt},{k:'action',l:'วิธีแก้'},{k:'reason',l:'เหตุผล'},{k:'before_example',l:'ก่อน'},{k:'after_example',l:'หลัง'}],Q.log,{title:'cleaning_log'}),' style="margin-top:14px"')}
+
+function pDict(){return'<h2>พจนานุกรมข้อมูล</h2><p class="lead">ทุกคอลัมน์ในข้อมูลหลังทำความสะอาด '+D.length+' ฟิลด์ · ดาวน์โหลด Excel: <a href="docs/data_dictionary.xlsx">docs/data_dictionary.xlsx</a></p>'+
+  card('','',tableBox('t_dict',[{k:'table',l:'ตาราง'},{k:'column',l:'ฟิลด์'},{k:'description',l:'คำอธิบาย'},{k:'dtype',l:'ชนิด'},{k:'unit',l:'หน่วย'},{k:'domain',l:'โดเมน/ช่วงค่า'},{k:'example',l:'ตัวอย่าง'},{k:'missing_pct',l:'% ว่าง',n:1},{k:'source_rule',l:'ที่มา/กฎแปลง'}],D,{title:'data_dictionary'}))}
+
+function pHelp(){return'<h2>วิธีใช้แดชบอร์ด</h2>'+card('3 ขั้นถึงคำตอบ','',
+ '<ol><li><b>เริ่มที่ "ภาพรวม"</b> ดู KPI 6 ตัวและการ์ดสัญญาณ 6 ใบ</li><li><b>คลิกการ์ด</b> (หรือแท็บ 1–5) เพื่อดูรายละเอียดของแต่ละคำถาม</li><li><b>ใช้ตัวกรอง</b> ปี/ภาค/สาขา/ช่องทาง/หมวด/กลุ่มลูกค้า ด้านบน ทุกกราฟและตารางเปลี่ยนตาม · กด <b>ล้างตัวกรอง</b> เพื่อเริ่มใหม่</li></ol>'+
+ '<ul><li><b>ตาราง:</b> คลิกหัวคอลัมน์เพื่อเรียง, พิมพ์ในช่องค้นหา, กด <b>ส่งออก CSV</b> (ไฟล์ระบุตัวกรองและเวอร์ชันข้อมูล)</li><li><b>PDF:</b> ปุ่ม "ส่งออก PDF" มุมขวาบน → เลือก "บันทึกเป็น PDF"</li><li><b>กลับหน้าแรก:</b> คลิก "หน้าแรก" ในแถบนำทาง หรือปุ่มย้อนกลับของเบราว์เซอร์</li><li>ชี้เมาส์บนจุด/แท่งกราฟเพื่อดูตัวเลข · หน้า 1, 2, 4 เทียบ 2567 กับ 2568 เสมอ</li><li>ถ้ากรองแล้วไม่มีข้อมูล ระบบจะแจ้งพร้อมลิงก์ล้างตัวกรอง</li></ul>')+
+ card('นิยามตัวชี้วัด','',
+ '<ul><li><b>ยอดขายสุทธิ</b> = จำนวน × ราคา × (1 − ส่วนลด) หักรายการรับคืนแล้ว (บาท)</li><li><b>กำไรขั้นต้น</b> = ยอดขายสุทธิ − จำนวน × ต้นทุน · <b>GM%</b> = กำไรขั้นต้น ÷ ยอดขายสุทธิ</li><li><b>อัตราส่วนลด</b> = มูลค่าส่วนลด ÷ ยอดขายก่อนลด</li><li><b>YoY</b> = เทียบช่วงเดียวกันของปีก่อน · ปีแสดงเป็น พ.ศ.</li><li>ลูกค้าทั่วไป = ไม่ใช้บัตรสมาชิก (customer_id ว่าง)</li></ul><p class="muted">'+esc(M.note)+'</p>',' style="margin-top:14px"')}
+
+async function start(){$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent='ผู้ใช้: '+sessionStorage.getItem('user')+' (ดูอย่างเดียว)';await load()}
+if(sessionStorage.getItem('user'))start();
+</script></body></html>

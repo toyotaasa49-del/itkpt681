@@ -1,0 +1,5 @@
+﻿relationship,before_pct,after_pct,pass_99
+product_id → products,97.6,99.6,ผ่าน
+store_id → stores,99.8,99.97,ผ่าน
+customer_id → customers (ว่าง = ไม่ใช่สมาชิก),99.78,99.78,ผ่าน
+ทุก FK พร้อมกัน,97.19,99.35,ผ่าน

@@ -1,0 +1,79 @@
+﻿stage,table,column,dtype,kind,rows,missing_pct,n_unique
+ก่อน (ดิบ),sales_transactions,order_id,text (อ่านเป็นข้อความ),-,72775,0.0,28151
+ก่อน (ดิบ),sales_transactions,line_no,text (อ่านเป็นข้อความ),-,72775,0.0,20
+ก่อน (ดิบ),sales_transactions,order_date,text (อ่านเป็นข้อความ),-,72775,0.0,2190
+ก่อน (ดิบ),sales_transactions,store_id,text (อ่านเป็นข้อความ),-,72775,0.2,25
+ก่อน (ดิบ),sales_transactions,customer_id,text (อ่านเป็นข้อความ),-,72775,26.51,3141
+ก่อน (ดิบ),sales_transactions,channel,text (อ่านเป็นข้อความ),-,72775,0.0,10
+ก่อน (ดิบ),sales_transactions,payment_method,text (อ่านเป็นข้อความ),-,72775,0.0,4
+ก่อน (ดิบ),sales_transactions,product_id,text (อ่านเป็นข้อความ),-,72775,0.0,447
+ก่อน (ดิบ),sales_transactions,quantity,text (อ่านเป็นข้อความ),-,72775,0.0,16
+ก่อน (ดิบ),sales_transactions,unit_price,text (อ่านเป็นข้อความ),-,72775,0.5,137
+ก่อน (ดิบ),sales_transactions,discount_pct,text (อ่านเป็นข้อความ),-,72775,0.0,11
+ก่อน (ดิบ),stores,store_id,text (อ่านเป็นข้อความ),-,24,0.0,24
+ก่อน (ดิบ),stores,store_name,text (อ่านเป็นข้อความ),-,24,0.0,24
+ก่อน (ดิบ),stores,region,text (อ่านเป็นข้อความ),-,24,4.17,6
+ก่อน (ดิบ),stores,province,text (อ่านเป็นข้อความ),-,24,0.0,17
+ก่อน (ดิบ),stores,store_type,text (อ่านเป็นข้อความ),-,24,0.0,3
+ก่อน (ดิบ),stores,area_sqm,text (อ่านเป็นข้อความ),-,24,0.0,24
+ก่อน (ดิบ),stores,open_date,text (อ่านเป็นข้อความ),-,24,0.0,24
+ก่อน (ดิบ),customers,customer_id,text (อ่านเป็นข้อความ),-,3000,0.0,3000
+ก่อน (ดิบ),customers,gender,text (อ่านเป็นข้อความ),-,3000,3.53,9
+ก่อน (ดิบ),customers,birth_year,text (อ่านเป็นข้อความ),-,3000,0.0,77
+ก่อน (ดิบ),customers,member_tier,text (อ่านเป็นข้อความ),-,3000,0.0,3
+ก่อน (ดิบ),customers,join_date,text (อ่านเป็นข้อความ),-,3000,0.0,1466
+ก่อน (ดิบ),products,product_id,text (อ่านเป็นข้อความ),-,121,0.0,120
+ก่อน (ดิบ),products,product_name,text (อ่านเป็นข้อความ),-,121,0.0,120
+ก่อน (ดิบ),products,category,text (อ่านเป็นข้อความ),-,121,0.0,12
+ก่อน (ดิบ),products,sub_category,text (อ่านเป็นข้อความ),-,121,0.0,25
+ก่อน (ดิบ),products,brand,text (อ่านเป็นข้อความ),-,121,0.0,6
+ก่อน (ดิบ),products,unit_price,text (อ่านเป็นข้อความ),-,121,0.0,91
+ก่อน (ดิบ),products,unit_cost,text (อ่านเป็นข้อความ),-,121,2.48,117
+หลัง (สะอาด),fact_sales,order_id,str,categorical/text,72197,0.0,28151
+หลัง (สะอาด),fact_sales,line_no,int64,numeric,72197,0.0,20
+หลัง (สะอาด),fact_sales,order_date,datetime64[us],date,72197,0.0,731
+หลัง (สะอาด),fact_sales,store_id,str,categorical/text,72197,0.0,25
+หลัง (สะอาด),fact_sales,customer_id,str,categorical/text,72197,26.54,3141
+หลัง (สะอาด),fact_sales,channel,str,categorical/text,72197,0.0,3
+หลัง (สะอาด),fact_sales,payment_method,str,categorical/text,72197,0.0,4
+หลัง (สะอาด),fact_sales,product_id,str,categorical/text,72197,0.0,212
+หลัง (สะอาด),fact_sales,quantity,int64,numeric,72197,0.0,16
+หลัง (สะอาด),fact_sales,unit_price,float64,numeric,72197,0.0,91
+หลัง (สะอาด),fact_sales,discount_pct,float64,numeric,72197,0.0,6
+หลัง (สะอาด),fact_sales,in_scope,bool,boolean,72197,0.0,2
+หลัง (สะอาด),fact_sales,is_return,bool,boolean,72197,0.0,2
+หลัง (สะอาด),fact_sales,unit_cost,float64,numeric,72197,0.4,118
+หลัง (สะอาด),fact_sales,category,str,categorical/text,72197,0.4,6
+หลัง (สะอาด),fact_sales,sub_category,str,categorical/text,72197,0.4,25
+หลัง (สะอาด),fact_sales,brand,str,categorical/text,72197,0.4,6
+หลัง (สะอาด),fact_sales,gross_sales,float64,numeric,72197,0.0,550
+หลัง (สะอาด),fact_sales,discount_amt,float64,numeric,72197,0.0,1003
+หลัง (สะอาด),fact_sales,net_sales,float64,numeric,72197,0.0,1713
+หลัง (สะอาด),fact_sales,cogs,float64,numeric,72197,0.4,881
+หลัง (สะอาด),fact_sales,gross_profit,float64,numeric,72197,0.4,3092
+หลัง (สะอาด),fact_sales,year,int64,numeric,72197,0.0,2
+หลัง (สะอาด),fact_sales,month,datetime64[us],date,72197,0.0,24
+หลัง (สะอาด),fact_sales,customer_segment,str,categorical/text,72197,0.0,5
+หลัง (สะอาด),dim_store,store_id,str,categorical/text,24,0.0,24
+หลัง (สะอาด),dim_store,store_name,str,categorical/text,24,0.0,24
+หลัง (สะอาด),dim_store,region,str,categorical/text,24,0.0,5
+หลัง (สะอาด),dim_store,province,str,categorical/text,24,0.0,16
+หลัง (สะอาด),dim_store,store_type,str,categorical/text,24,0.0,3
+หลัง (สะอาด),dim_store,area_sqm,int64,numeric,24,0.0,24
+หลัง (สะอาด),dim_store,open_date,datetime64[us],date,24,0.0,24
+หลัง (สะอาด),dim_customer,customer_id,str,categorical/text,3000,0.0,3000
+หลัง (สะอาด),dim_customer,gender,str,categorical/text,3000,0.0,3
+หลัง (สะอาด),dim_customer,birth_year,float64,numeric,3000,1.5,47
+หลัง (สะอาด),dim_customer,member_tier,str,categorical/text,3000,0.0,3
+หลัง (สะอาด),dim_customer,join_date,datetime64[us],date,3000,0.0,1466
+หลัง (สะอาด),dim_customer,age_2025,float64,numeric,3000,1.5,47
+หลัง (สะอาด),dim_customer,age_group,str,categorical/text,3000,1.5,5
+หลัง (สะอาด),dim_product,product_id,str,categorical/text,120,0.0,120
+หลัง (สะอาด),dim_product,product_name,str,categorical/text,120,0.0,120
+หลัง (สะอาด),dim_product,category,str,categorical/text,120,0.0,6
+หลัง (สะอาด),dim_product,sub_category,str,categorical/text,120,0.0,25
+หลัง (สะอาด),dim_product,brand,str,categorical/text,120,0.0,6
+หลัง (สะอาด),dim_product,unit_price,float64,numeric,120,0.0,91
+หลัง (สะอาด),dim_product,unit_cost,float64,numeric,120,0.0,118
+หลัง (สะอาด),dim_product,cost_imputed,bool,boolean,120,0.0,2
+หลัง (สะอาด),dim_product,gross_margin_list,float64,numeric,120,0.0,118

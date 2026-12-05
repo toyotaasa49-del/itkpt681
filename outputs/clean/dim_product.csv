@@ -1,0 +1,121 @@
+﻿product_id,product_name,category,sub_category,brand,unit_price,unit_cost,cost_imputed,gross_margin_list
+P0001,น้ำดื่ม Siam Best 1,เครื่องดื่ม,น้ำดื่ม,Siam Best,30.0,21.86,True,0.2713
+P0002,น้ำอัดลม Daily Pro 1,เครื่องดื่ม,น้ำอัดลม,Daily Pro,13.0,9.26,False,0.2877
+P0003,ชาพร้อมดื่ม Green Leaf 1,เครื่องดื่ม,ชาพร้อมดื่ม,Green Leaf,12.0,9.07,False,0.2442
+P0004,กาแฟพร้อมดื่ม Happy Home 1,เครื่องดื่ม,กาแฟพร้อมดื่ม,Happy Home,56.0,39.58,False,0.2932
+P0005,นม Smart Choice 1,เครื่องดื่ม,นม,Smart Choice,58.0,41.78,False,0.2797
+P0006,น้ำดื่ม TopValue 2,เครื่องดื่ม,น้ำดื่ม,TopValue,23.0,16.56,False,0.28
+P0007,น้ำอัดลม Siam Best 2,เครื่องดื่ม,น้ำอัดลม,Siam Best,26.0,18.28,False,0.2969
+P0008,ชาพร้อมดื่ม Daily Pro 2,เครื่องดื่ม,ชาพร้อมดื่ม,Daily Pro,47.0,33.93,False,0.2781
+P0009,กาแฟพร้อมดื่ม Green Leaf 2,เครื่องดื่ม,กาแฟพร้อมดื่ม,Green Leaf,54.0,43.08,False,0.2022
+P0010,นม Happy Home 2,เครื่องดื่ม,นม,Happy Home,41.0,30.45,False,0.2573
+P0011,น้ำดื่ม Smart Choice 3,เครื่องดื่ม,น้ำดื่ม,Smart Choice,60.0,45.3,False,0.245
+P0012,น้ำอัดลม TopValue 3,เครื่องดื่ม,น้ำอัดลม,TopValue,40.0,28.35,False,0.2912
+P0013,ชาพร้อมดื่ม Siam Best 3,เครื่องดื่ม,ชาพร้อมดื่ม,Siam Best,46.0,34.87,False,0.242
+P0014,กาแฟพร้อมดื่ม Daily Pro 3,เครื่องดื่ม,กาแฟพร้อมดื่ม,Daily Pro,63.0,45.47,False,0.2783
+P0015,นม Green Leaf 3,เครื่องดื่ม,นม,Green Leaf,18.0,14.31,False,0.205
+P0016,น้ำดื่ม Happy Home 4,เครื่องดื่ม,น้ำดื่ม,Happy Home,30.0,21.86,False,0.2713
+P0017,น้ำอัดลม Smart Choice 4,เครื่องดื่ม,น้ำอัดลม,Smart Choice,34.0,26.49,False,0.2209
+P0018,ชาพร้อมดื่ม TopValue 4,เครื่องดื่ม,ชาพร้อมดื่ม,TopValue,30.0,22.68,True,0.244
+P0019,กาแฟพร้อมดื่ม Siam Best 4,เครื่องดื่ม,กาแฟพร้อมดื่ม,Siam Best,26.0,19.04,False,0.2677
+P0020,นม Daily Pro 4,เครื่องดื่ม,นม,Daily Pro,12.0,8.63,False,0.2808
+P0021,มันฝรั่งทอด Siam Best 1,ขนมขบเคี้ยว,มันฝรั่งทอด,Siam Best,88.0,62.25,False,0.2926
+P0022,ขนมปังกรอบ Daily Pro 1,ขนมขบเคี้ยว,ขนมปังกรอบ,Daily Pro,57.0,37.27,False,0.3461
+P0023,ช็อกโกแลต Green Leaf 1,ขนมขบเคี้ยว,ช็อกโกแลต,Green Leaf,19.0,12.52,False,0.3411
+P0024,ถั่ว Happy Home 1,ขนมขบเคี้ยว,ถั่ว,Happy Home,32.0,21.22,False,0.3369
+P0025,มันฝรั่งทอด Smart Choice 2,ขนมขบเคี้ยว,มันฝรั่งทอด,Smart Choice,43.0,26.94,False,0.3735
+P0026,ขนมปังกรอบ TopValue 2,ขนมขบเคี้ยว,ขนมปังกรอบ,TopValue,28.0,17.79,False,0.3646
+P0027,ช็อกโกแลต Siam Best 2,ขนมขบเคี้ยว,ช็อกโกแลต,Siam Best,85.0,57.02,False,0.3292
+P0028,ถั่ว Daily Pro 2,ขนมขบเคี้ยว,ถั่ว,Daily Pro,26.0,17.04,False,0.3446
+P0029,มันฝรั่งทอด Green Leaf 3,ขนมขบเคี้ยว,มันฝรั่งทอด,Green Leaf,65.0,44.25,False,0.3192
+P0030,ขนมปังกรอบ Happy Home 3,ขนมขบเคี้ยว,ขนมปังกรอบ,Happy Home,41.0,26.52,False,0.3532
+P0031,ช็อกโกแลต Smart Choice 3,ขนมขบเคี้ยว,ช็อกโกแลต,Smart Choice,25.0,17.32,False,0.3072
+P0032,ถั่ว TopValue 3,ขนมขบเคี้ยว,ถั่ว,TopValue,17.0,10.78,False,0.3659
+P0033,มันฝรั่งทอด Siam Best 4,ขนมขบเคี้ยว,มันฝรั่งทอด,Siam Best,47.0,32.43,False,0.31
+P0034,ขนมปังกรอบ Daily Pro 4,ขนมขบเคี้ยว,ขนมปังกรอบ,Daily Pro,80.0,56.15,False,0.2981
+P0035,ช็อกโกแลต Green Leaf 4,ขนมขบเคี้ยว,ช็อกโกแลต,Green Leaf,79.0,50.45,False,0.3614
+P0036,ถั่ว Happy Home 4,ขนมขบเคี้ยว,ถั่ว,Happy Home,49.0,33.87,False,0.3088
+P0037,มันฝรั่งทอด Smart Choice 5,ขนมขบเคี้ยว,มันฝรั่งทอด,Smart Choice,84.0,58.85,False,0.2994
+P0038,ขนมปังกรอบ TopValue 5,ขนมขบเคี้ยว,ขนมปังกรอบ,TopValue,44.0,30.2,False,0.3136
+P0039,ช็อกโกแลต Siam Best 5,ขนมขบเคี้ยว,ช็อกโกแลต,Siam Best,50.0,33.59,False,0.3282
+P0040,ถั่ว Daily Pro 5,ขนมขบเคี้ยว,ถั่ว,Daily Pro,40.0,24.99,False,0.3753
+P0041,ผัก Siam Best 1,อาหารสด,ผัก,Siam Best,62.0,47.22,False,0.2384
+P0042,ผลไม้ Daily Pro 1,อาหารสด,ผลไม้,Daily Pro,105.0,82.45,False,0.2148
+P0043,เนื้อสัตว์ Green Leaf 1,อาหารสด,เนื้อสัตว์,Green Leaf,95.0,68.98,False,0.2739
+P0044,ไข่ Happy Home 1,อาหารสด,ไข่,Happy Home,224.0,182.35,False,0.1859
+P0045,ผัก Smart Choice 2,อาหารสด,ผัก,Smart Choice,51.0,39.58,False,0.2239
+P0046,ผลไม้ TopValue 2,อาหารสด,ผลไม้,TopValue,87.0,66.25,False,0.2385
+P0047,เนื้อสัตว์ Siam Best 2,อาหารสด,เนื้อสัตว์,Siam Best,75.0,57.15,False,0.238
+P0048,ไข่ Daily Pro 2,อาหารสด,ไข่,Daily Pro,73.0,57.53,False,0.2119
+P0049,ผัก Green Leaf 3,อาหารสด,ผัก,Green Leaf,236.0,175.47,False,0.2565
+P0050,ผลไม้ Happy Home 3,อาหารสด,ผลไม้,Happy Home,104.0,84.4,False,0.1885
+P0051,เนื้อสัตว์ Smart Choice 3,อาหารสด,เนื้อสัตว์,Smart Choice,214.0,175.16,False,0.1815
+P0052,ไข่ TopValue 3,อาหารสด,ไข่,TopValue,211.0,168.24,False,0.2027
+P0053,ผัก Siam Best 4,อาหารสด,ผัก,Siam Best,218.0,176.83,False,0.1889
+P0054,ผลไม้ Daily Pro 4,อาหารสด,ผลไม้,Daily Pro,147.0,109.58,False,0.2546
+P0055,เนื้อสัตว์ Green Leaf 4,อาหารสด,เนื้อสัตว์,Green Leaf,164.0,129.55,False,0.2101
+P0056,ไข่ Happy Home 4,อาหารสด,ไข่,Happy Home,250.0,189.97,False,0.2401
+P0057,ผัก Smart Choice 5,อาหารสด,ผัก,Smart Choice,116.0,88.49,False,0.2372
+P0058,ผลไม้ TopValue 5,อาหารสด,ผลไม้,TopValue,198.0,158.35,False,0.2003
+P0059,เนื้อสัตว์ Siam Best 5,อาหารสด,เนื้อสัตว์,Siam Best,69.0,56.03,False,0.188
+P0060,ไข่ Daily Pro 5,อาหารสด,ไข่,Daily Pro,191.0,145.28,False,0.2394
+P0061,แชมพู Siam Best 1,ของใช้ส่วนตัว,แชมพู,Siam Best,234.0,139.9,False,0.4021
+P0062,สบู่ Daily Pro 1,ของใช้ส่วนตัว,สบู่,Daily Pro,156.0,92.12,False,0.4095
+P0063,ยาสีฟัน Green Leaf 1,ของใช้ส่วนตัว,ยาสีฟัน,Green Leaf,187.0,108.73,False,0.4186
+P0064,โลชั่น Happy Home 1,ของใช้ส่วนตัว,โลชั่น,Happy Home,44.0,27.64,False,0.3718
+P0065,แชมพู Smart Choice 2,ของใช้ส่วนตัว,แชมพู,Smart Choice,64.0,35.37,False,0.4473
+P0066,สบู่ TopValue 2,ของใช้ส่วนตัว,สบู่,TopValue,287.0,171.72,False,0.4017
+P0067,ยาสีฟัน Siam Best 2,ของใช้ส่วนตัว,ยาสีฟัน,Siam Best,180.0,115.92,False,0.356
+P0068,โลชั่น Daily Pro 2,ของใช้ส่วนตัว,โลชั่น,Daily Pro,80.0,45.37,False,0.4329
+P0069,แชมพู Green Leaf 3,ของใช้ส่วนตัว,แชมพู,Green Leaf,292.0,173.04,False,0.4074
+P0070,สบู่ Happy Home 3,ของใช้ส่วนตัว,สบู่,Happy Home,54.0,34.5,False,0.3611
+P0071,ยาสีฟัน Smart Choice 3,ของใช้ส่วนตัว,ยาสีฟัน,Smart Choice,202.0,112.96,False,0.4408
+P0072,โลชั่น TopValue 3,ของใช้ส่วนตัว,โลชั่น,TopValue,128.0,76.29,False,0.404
+P0073,แชมพู Siam Best 4,ของใช้ส่วนตัว,แชมพู,Siam Best,230.0,144.54,False,0.3716
+P0074,สบู่ Daily Pro 4,ของใช้ส่วนตัว,สบู่,Daily Pro,64.0,37.7,False,0.4109
+P0075,ยาสีฟัน Green Leaf 4,ของใช้ส่วนตัว,ยาสีฟัน,Green Leaf,144.0,85.01,False,0.4097
+P0076,โลชั่น Happy Home 4,ของใช้ส่วนตัว,โลชั่น,Happy Home,291.0,178.12,True,0.3879
+P0077,แชมพู Smart Choice 5,ของใช้ส่วนตัว,แชมพู,Smart Choice,255.0,142.94,False,0.4395
+P0078,สบู่ TopValue 5,ของใช้ส่วนตัว,สบู่,TopValue,298.0,192.28,False,0.3548
+P0079,ยาสีฟัน Siam Best 5,ของใช้ส่วนตัว,ยาสีฟัน,Siam Best,242.0,135.14,False,0.4416
+P0080,โลชั่น Daily Pro 5,ของใช้ส่วนตัว,โลชั่น,Daily Pro,293.0,184.81,False,0.3692
+P0081,น้ำยาล้างจาน Siam Best 1,ของใช้ในบ้าน,น้ำยาล้างจาน,Siam Best,201.0,140.18,False,0.3026
+P0082,ผงซักฟอก Daily Pro 1,ของใช้ในบ้าน,ผงซักฟอก,Daily Pro,85.0,58.58,False,0.3108
+P0083,กระดาษทิชชู Green Leaf 1,ของใช้ในบ้าน,กระดาษทิชชู,Green Leaf,204.0,151.02,False,0.2597
+P0084,ถุงขยะ Happy Home 1,ของใช้ในบ้าน,ถุงขยะ,Happy Home,240.0,156.18,False,0.3492
+P0085,น้ำยาล้างจาน Smart Choice 2,ของใช้ในบ้าน,น้ำยาล้างจาน,Smart Choice,138.0,102.94,False,0.2541
+P0086,ผงซักฟอก TopValue 2,ของใช้ในบ้าน,ผงซักฟอก,TopValue,132.0,93.57,False,0.2911
+P0087,กระดาษทิชชู Siam Best 2,ของใช้ในบ้าน,กระดาษทิชชู,Siam Best,169.0,117.13,False,0.3069
+P0088,ถุงขยะ Daily Pro 2,ของใช้ในบ้าน,ถุงขยะ,Daily Pro,73.0,49.89,False,0.3166
+P0089,น้ำยาล้างจาน Green Leaf 3,ของใช้ในบ้าน,น้ำยาล้างจาน,Green Leaf,177.0,128.12,False,0.2762
+P0090,ผงซักฟอก Happy Home 3,ของใช้ในบ้าน,ผงซักฟอก,Happy Home,191.0,143.13,False,0.2506
+P0091,กระดาษทิชชู Smart Choice 3,ของใช้ในบ้าน,กระดาษทิชชู,Smart Choice,32.0,23.26,False,0.2731
+P0092,ถุงขยะ TopValue 3,ของใช้ในบ้าน,ถุงขยะ,TopValue,164.0,109.49,False,0.3324
+P0093,น้ำยาล้างจาน Siam Best 4,ของใช้ในบ้าน,น้ำยาล้างจาน,Siam Best,247.0,161.88,False,0.3446
+P0094,ผงซักฟอก Daily Pro 4,ของใช้ในบ้าน,ผงซักฟอก,Daily Pro,154.0,110.85,False,0.2802
+P0095,กระดาษทิชชู Green Leaf 4,ของใช้ในบ้าน,กระดาษทิชชู,Green Leaf,57.0,42.02,False,0.2628
+P0096,ถุงขยะ Happy Home 4,ของใช้ในบ้าน,ถุงขยะ,Happy Home,68.0,49.42,False,0.2732
+P0097,น้ำยาล้างจาน Smart Choice 5,ของใช้ในบ้าน,น้ำยาล้างจาน,Smart Choice,132.0,88.93,False,0.3263
+P0098,ผงซักฟอก TopValue 5,ของใช้ในบ้าน,ผงซักฟอก,TopValue,239.0,176.49,False,0.2615
+P0099,กระดาษทิชชู Siam Best 5,ของใช้ในบ้าน,กระดาษทิชชู,Siam Best,201.0,138.78,False,0.3096
+P0100,ถุงขยะ Daily Pro 5,ของใช้ในบ้าน,ถุงขยะ,Daily Pro,102.0,72.6,False,0.2882
+P0101,สมุด Siam Best 1,เครื่องเขียน,สมุด,Siam Best,32.0,17.28,False,0.46
+P0102,ปากกา Daily Pro 1,เครื่องเขียน,ปากกา,Daily Pro,60.0,31.14,False,0.481
+P0103,ดินสอ Green Leaf 1,เครื่องเขียน,ดินสอ,Green Leaf,77.0,39.93,False,0.4814
+P0104,แฟ้ม Happy Home 1,เครื่องเขียน,แฟ้ม,Happy Home,34.0,17.57,False,0.4832
+P0105,สมุด Smart Choice 2,เครื่องเขียน,สมุด,Smart Choice,77.0,38.87,False,0.4952
+P0106,ปากกา TopValue 2,เครื่องเขียน,ปากกา,TopValue,106.0,60.45,False,0.4297
+P0107,ดินสอ Siam Best 2,เครื่องเขียน,ดินสอ,Siam Best,48.0,24.14,False,0.4971
+P0108,แฟ้ม Daily Pro 2,เครื่องเขียน,แฟ้ม,Daily Pro,22.0,11.38,False,0.4827
+P0109,สมุด Green Leaf 3,เครื่องเขียน,สมุด,Green Leaf,43.0,22.4,False,0.4791
+P0110,ปากกา Happy Home 3,เครื่องเขียน,ปากกา,Happy Home,35.0,18.81,False,0.4626
+P0111,ดินสอ Smart Choice 3,เครื่องเขียน,ดินสอ,Smart Choice,107.0,60.93,False,0.4306
+P0112,แฟ้ม TopValue 3,เครื่องเขียน,แฟ้ม,TopValue,65.0,32.77,False,0.4958
+P0113,สมุด Siam Best 4,เครื่องเขียน,สมุด,Siam Best,118.0,62.76,False,0.4681
+P0114,ปากกา Daily Pro 4,เครื่องเขียน,ปากกา,Daily Pro,38.0,20.77,False,0.4534
+P0115,ดินสอ Green Leaf 4,เครื่องเขียน,ดินสอ,Green Leaf,76.0,39.4,False,0.4816
+P0116,แฟ้ม Happy Home 4,เครื่องเขียน,แฟ้ม,Happy Home,19.0,10.47,False,0.4489
+P0117,สมุด Smart Choice 5,เครื่องเขียน,สมุด,Smart Choice,76.0,40.37,False,0.4688
+P0118,ปากกา TopValue 5,เครื่องเขียน,ปากกา,TopValue,37.0,20.43,False,0.4478
+P0119,ดินสอ Siam Best 5,เครื่องเขียน,ดินสอ,Siam Best,108.0,59.14,False,0.4524
+P0120,แฟ้ม Daily Pro 5,เครื่องเขียน,แฟ้ม,Daily Pro,84.0,47.67,False,0.4325

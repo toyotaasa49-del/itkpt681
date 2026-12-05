@@ -1,0 +1,5 @@
+﻿table,rows,cols,numeric,categorical,date,boolean
+fact_sales,72197,25,11,10,2,2
+dim_store,24,7,1,5,1,0
+dim_customer,3000,7,2,4,1,0
+dim_product,120,9,3,5,0,1
