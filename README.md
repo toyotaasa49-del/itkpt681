@@ -32,6 +32,7 @@
 | `src/make_notebook.py` | สร้าง+รัน `notebooks/01_data_prep_eda.ipynb` และ `.html` (รันทุกขั้นตามลำดับ) |
 | `src/build_slides.py` | `docs/slides.pptx` + `.pdf` (10 หน้า มีโน้ตผู้พูด) |
 | `src/build_docs.py` | `docs/quick_guide.pdf`, `docs/infographic.pdf/.png` |
+| `src/build_package.py` | รวมงานส่งทั้งหมดเป็นไฟล์เดียว `dist/itkpt681.zip` |
 | `index.html` | เว็บแดชบอร์ด (ไฟล์เดียว ไม่มีไลบรารีภายนอก) |
 | `powerbi/` | โมเดล Power BI: Power Query, ความสัมพันธ์, DAX 20 measures, `build_report.py` (หน้า PBIR 5 หน้า) |
 
@@ -58,4 +59,5 @@ python -m http.server 8000           # เปิด http://localhost:8000
 - ประสิทธิภาพ (วัดด้วย `performance.now()` แสดงท้ายหน้า): โหลดข้อมูล 867 ms บน GitHub Pages (24 ms local) · เปลี่ยนหน้า/ตัวกรอง 2–34 ms
 
 ## Power BI
-โมเดลสร้างผ่าน Power BI Modeling MCP (ดู `CLAUDE.md`) · หน้ารายงาน: Save As PBIP ที่ `powerbi/itkpt681.pbip` → ปิด Desktop → `python powerbi/build_report.py` → เปิดใหม่
+`powerbi/itkpt681.pbip` — semantic model (TMDL ส่งออกจาก Power BI Modeling MCP) + รายงาน 5 หน้า (PBIR สร้างด้วย `powerbi/build_report.py`)
+เปิดแล้ว: ตั้งพารามิเตอร์ `ProjectRoot` เป็นโฟลเดอร์ repo (ค่าเริ่มต้น `C:\itkpt681`) → Refresh · ตรวจตัวเลขเทียบ `outputs/quality_report.txt`

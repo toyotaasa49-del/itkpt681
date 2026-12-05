@@ -10,7 +10,7 @@
 | 6 | Quick Guide 1 หน้า (PDF) | `docs/quick_guide.pdf` | ☑ (สร้างใหม่ด้วย URL จริง) |
 | 7 | Infographic 1 หน้า (PDF/PNG) | `docs/infographic.pdf`, `docs/infographic.png` | ☑ (สร้างใหม่ด้วย URL จริง) |
 | 8 | สไลด์ PDF + PPTX | `docs/slides.pdf`, `docs/slides.pptx` (10 หน้า + โน้ตผู้พูด ~8–9 นาที) | ☑ (สร้างใหม่ด้วย URL จริง) |
-| 9 | Power BI | โมเดล + 20 measures ตรวจตัวเลขแล้ว · หน้ารายงาน: Save As PBIP → `python powerbi/build_report.py` | ☐ รอ Save PBIP |
+| 9 | Power BI | `powerbi/itkpt681.pbip`: โมเดล (6 ตาราง, 20 measures, 4 ความสัมพันธ์, ปิด auto date/time) + รายงาน 5 หน้า 42 visuals · ตรวจด้วย DAX ตรงยอดควบคุม | ☑ |
 
 ## เทียบเกณฑ์ให้คะแนน
 | เกณฑ์ | หลักฐาน |
@@ -23,6 +23,9 @@
 | 3.5.4 ใช้งานง่าย | ≤ 1–3 คลิกถึงคำตอบ, breadcrumb, แท็บ “วิธีใช้”, focus ring คีย์บอร์ด, aria-label, คอนทราสต์ AA, รองรับมือถือ |
 | 3.5.6 ประสิทธิภาพ | ท้ายเว็บแสดงเวลาโหลด/อัปเดต (วัดจริงบน GitHub Pages: โหลด 867 ms, อัปเดต ≤ 35 ms · local: โหลด 24 ms) · cube รวมยอดล่วงหน้า 19,285 แถวแทน 71,885 |
 | 3.5.7 สไลด์ | Problem (2) → Method (3) → Findings 1–5 (4–8) → ระบบ (9) → Recommendations เจ้าของ/เวลา/เป้า (10) |
+
+## ไฟล์ส่งงานรวม
+`dist/itkpt681.zip` สร้างด้วย `python src/build_package.py` (ไม่มี data_raw และรหัสผ่านกรรมการ)
 
 ## ก่อนส่ง
 1. สร้าง repo `itkpt681` บน GitHub → push → Settings › Pages › main / root
