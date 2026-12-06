@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://toyotaasa49-del.github.io/itkpt681/'; REPO = 'https://github.com/toyotaasa49-del/itkpt681'
-ZIP = ROOT / 'dist/itkpt681.zip'
-git = lambda *a: subprocess.run(['git', '-C', str(ROOT), *a], capture_output=True, text=True, encoding='utf-8').stdout.strip()
+ZIP = ROOT / 'dist/itkpt681_submission.zip'
+git = lambda *a: subprocess.run(['git', '-c', 'core.quotepath=false', '-C', str(ROOT), *a], capture_output=True, text=True, encoding='utf-8').stdout.strip()
 checks = []  # (group, label, ok, detail, link)
 
 def add(group, label, ok, detail='', link=''): checks.append((group, label, ok, detail, link))
@@ -50,22 +50,32 @@ pw = next((l.split(':', 1)[1].strip() for l in (ROOT / 'JUDGE_ACCOUNT.local.txt'
 if ZIP.exists():
     commit_t = int(git('log', '-1', '--format=%ct') or 0)
     newer = [f for _, f in files if (ROOT / f).exists() and (ROOT / f).stat().st_mtime > ZIP.stat().st_mtime + 1]
-    add('ไฟล์รวมส่งงาน (zip)', 'สร้าง zip หลัง commit/แก้ไฟล์ล่าสุด', ZIP.stat().st_mtime >= commit_t and not newer,
-        f'{ZIP.stat().st_size/1e6:.1f} MB · {datetime.fromtimestamp(ZIP.stat().st_mtime):%d/%m %H:%M}' + (f' · ไฟล์ใหม่กว่า zip: {", ".join(newer)} → รัน build_package.py' if newer else ''), ZIP.as_uri())
+    add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', 'สร้างหลัง commit/แก้ไฟล์ล่าสุด', ZIP.stat().st_mtime >= commit_t and not newer,
+        f'{ZIP.stat().st_size/1e6:.1f} MB · {datetime.fromtimestamp(ZIP.stat().st_mtime):%d/%m %H:%M}' + (f' · ไฟล์ใหม่กว่า zip: {", ".join(newer)} → รัน SUBMIT.bat' if newer else ''), ZIP.as_uri())
     with zipfile.ZipFile(ZIP) as z:
         names = z.namelist(); bad = z.testzip()
-        has_pw = bool(pw) and any(pw.encode() in z.read(n) for n in names if not n.endswith('.zip'))
-        inner = next((n for n in names if n.endswith('_source.zip')), None)
+        # รหัสผ่านอนุญาตเฉพาะในไฟล์ข้อ 1-2 (เมื่อรันด้วย --with-password) ที่อื่นห้ามมี
+        pw_where = [n for n in names if pw and not n.endswith('.zip') and pw.encode() in z.read(n)]
+        inner = next((n for n in names if n.endswith('4_project_files.zip')), None)
         if inner and pw:
             import io
-            with zipfile.ZipFile(io.BytesIO(z.read(inner))) as s: has_pw = has_pw or any(pw.encode() in s.read(n) for n in s.namelist())
-    add('ไฟล์รวมส่งงาน (zip)', 'zip เปิดได้ไม่เสีย', bad is None, f'{len(names)} ไฟล์')
-    add('ไฟล์รวมส่งงาน (zip)', 'ไม่มีรหัสผ่านกรรมการใน zip', not has_pw, 'ผ่าน (รหัสผ่านแจ้งแยก)' if not has_pw else 'พบรหัสผ่าน! ลบออกก่อนส่ง')
-    need = ['01_', '02_', '03_', '04_', '05_', '06_', '07_', '08_', '09_']
-    miss = [n for n in need if not any(x.split('/')[1].startswith(n) for x in names if x.count('/') >= 1)]
-    add('ไฟล์รวมส่งงาน (zip)', 'มีครบ 9 หมวด (สไลด์ … checklist)', not miss, 'ครบ' if not miss else 'ขาด ' + ', '.join(miss))
+            with zipfile.ZipFile(io.BytesIO(z.read(inner))) as s4: pw_where += [inner + ':' + n for n in s4.namelist() if pw.encode() in s4.read(n)]
+            with zipfile.ZipFile(io.BytesIO(z.read(inner))) as s4: n4 = s4.namelist()
+        else: n4 = []
+    add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', 'zip เปิดได้ไม่เสีย', bad is None, f'{len(names)} ไฟล์')
+    items = [('1-2_link_and_account.txt', 'ข้อ 1–2 ลิงก์เว็บ + บัญชีทดสอบ'), ('3_quick_guide.pdf', 'ข้อ 3 Quick guide'), ('4_project_files.zip', 'ข้อ 4 ไฟล์งานทั้งหมด'),
+             ('5_infographic.pdf', 'ข้อ 5 อินโฟกราฟิก'), ('6_slides.pdf', 'ข้อ 6 สไลด์ PDF'), ('6_slides.pptx', 'ข้อ 6 สไลด์ PPTX')]
+    for fn, lab in items:
+        ok = any(n.endswith('/' + fn) for n in names)
+        add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', lab, ok, fn if ok else f'ไม่มี {fn} → รัน SUBMIT.bat', (ROOT / 'dist/itkpt681_submission' / fn).as_uri())
+    want4 = ['src/01_clean.py', 'outputs/cleaning_log.csv', 'outputs/clean/fact_sales.csv', 'outputs/figures/07_trend_monthly_rolling.png', 'README.md', 'requirements.txt']
+    miss4 = [w for w in want4 if 'itkpt681/' + w not in n4]
+    add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', 'ข้อ 4 มีโค้ด + ข้อมูลที่ทำความสะอาดแล้ว + กราฟ', not miss4, f'{len(n4)} ไฟล์' if not miss4 else 'ขาด ' + ', '.join(miss4))
+    only12 = all(w.endswith('1-2_link_and_account.txt') for w in pw_where)
+    add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', 'รหัสผ่านไม่หลุดไปไฟล์อื่น', only12,
+        ('ใส่ไว้ในไฟล์ 1-2 ตามที่เลือก' if pw_where else 'ไม่มีรหัสผ่านในโฟลเดอร์ (แจ้งแยก)') if only12 else 'พบใน: ' + ', '.join(w for w in pw_where if not w.endswith('1-2_link_and_account.txt')))
 else:
-    add('ไฟล์รวมส่งงาน (zip)', 'มีไฟล์ dist/itkpt681.zip', False, 'ยังไม่สร้าง → python src/build_package.py')
+    add('โฟลเดอร์ส่งงาน (ตามโจทย์ 6 ข้อ)', 'มีโฟลเดอร์ส่งงาน', False, 'ยังไม่สร้าง → ดับเบิลคลิก SUBMIT.bat')
 
 # 4) เว็บ (ตอนสร้างหน้า)
 for path, label in [('', 'หน้าเว็บเปิดได้ (https)'), ('data/meta.json', 'ข้อมูลเว็บโหลดได้'), ('outputs/figures/07_trend_monthly_rolling.png', 'รูป EDA โหลดได้')]:
@@ -75,18 +85,17 @@ for path, label in [('', 'หน้าเว็บเปิดได้ (https)'
     except Exception as e: ok, det = False, str(e)[:80]
     add('เว็บไซต์ (ตอนรันสคริปต์)', label, ok, det, URL + path)
 
-manual = [('ก่อนส่ง', 'ล็อกอิน judge ด้วยมือถือ (เน็ตมือถือ ไม่ใช่ Wi-Fi เดียวกัน) เห็น 7.12 ล. / −12.7%'),
-          ('ก่อนส่ง', 'ลองส่งออก CSV และ PDF จากเว็บ 1 ครั้ง เปิดใน Excel ภาษาไทยไม่เพี้ยน'),
-          ('ก่อนส่ง', 'เปิด itkpt681.pbip ใน Power BI → Refresh → ตัวเลขตรง 7,146,457.10'),
-          ('ก่อนส่ง', 'อ่าน 00_อ่านก่อน.md ใน zip อีกรอบ ลิงก์ถูก'),
-          ('ส่งงาน', 'อัปโหลด/ส่ง itkpt681.zip เข้าระบบการแข่งขัน'),
-          ('ส่งงาน', 'ส่งลิงก์เว็บ + ลิงก์ GitHub ในช่องที่กำหนด'),
-          ('ส่งงาน', 'ส่งรหัสผ่าน judge แยกจาก zip (แชต/กระดาษ)'),
-          ('ส่งงาน', 'ได้หลักฐานการส่ง (ภาพหน้าจอ/อีเมลยืนยัน)'),
-          ('นำเสนอ', 'ซ้อมพูดจับเวลา 1 รอบ (เป้า 8–9 นาที)'),
-          ('นำเสนอ', 'เปิดสไลด์ Presenter View + เว็บล็อกอินไว้ในแท็บแยก'),
-          ('นำเสนอ', 'อ่านคำถามที่กรรมการน่าจะถาม 13 ข้อ (qa_prep.pdf)'),
-          ('หลัง 16:30', 'เปิดไฟล์เฉลย เทียบคำตอบ 5 ข้อ จดสิ่งที่พลาด')]
+manual = [('ตรวจเองก่อนส่ง', 'เปิด 6_slides.pdf, 3_quick_guide.pdf, 5_infographic.pdf ในโฟลเดอร์ส่งงาน ไล่ดูทุกหน้า'),
+          ('ตรวจเองก่อนส่ง', 'ล็อกอิน judge จากมือถือ (เน็ตมือถือ) เห็น 7.12 ล. / −12.7%'),
+          ('ตรวจเองก่อนส่ง', 'ลองส่งออก CSV จากเว็บ เปิดใน Excel ภาษาไทยไม่เพี้ยน'),
+          ('ส่งงาน (ภายใน 16:30)', 'ส่งข้อ 1–2: ลิงก์เว็บ + user judge (คัดลอกจาก 1-2_link_and_account.txt)'),
+          ('ส่งงาน (ภายใน 16:30)', 'ส่งรหัสผ่าน (ถ้าไม่ได้ใส่ในไฟล์ 1-2)'),
+          ('ส่งงาน (ภายใน 16:30)', 'ส่งไฟล์ข้อ 3–6: โฟลเดอร์ itkpt681_submission (USB) หรือ itkpt681_submission.zip (Google Form/อีเมล)'),
+          ('ส่งงาน (ภายใน 16:30)', 'ได้หลักฐานการส่ง (ภาพหน้าจอ/อีเมลยืนยัน)'),
+          ('ซ้อม: ให้คนนอกทีมตรวจ', 'คนนอกทีมเปิดเว็บจากเครื่องของเขาเองได้'),
+          ('ซ้อม: ให้คนนอกทีมตรวจ', 'เขาให้คะแนนตาม rubric แล้ว'),
+          ('นำเสนอ', 'ซ้อมพูดจับเวลา 1 รอบ (5–10 นาที) · อ่าน qa_prep.pdf'),
+          ('หลัง 16:30', 'เปิดไฟล์เฉลย: หาปัญหาเจอครบไหม ตัวเลขตรงไหม จดสิ่งที่พลาด')]
 
 auto_ok = sum(c[2] for c in checks)
 gen = datetime.now()
@@ -127,7 +136,7 @@ a{{color:var(--teal)}}.late{{color:#FF8A80!important}}</style></head><body>
 {man_html}
 {auto_html}
 <section class="card full"><small style="color:#4F5B66">ผลตรวจไฟล์/GitHub/zip ณ {gen:%d/%m/%Y %H:%M:%S} ({auto_ok}/{len(checks)} ผ่าน) — แก้งานแล้วให้รัน
-<code>python src/build_package.py</code> แล้ว <code>python src/build_submit_list.py</code> และรีเฟรชหน้านี้</small></section>
+commit แล้วดับเบิลคลิก <code>SUBMIT.bat</code> อีกครั้ง (สร้างโฟลเดอร์ + หน้านี้ใหม่)</small></section>
 </main>
 <script>
 const AUTO_OK={auto_ok}, AUTO_N={len(checks)}, URL='{URL}';
