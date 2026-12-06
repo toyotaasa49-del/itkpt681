@@ -22,7 +22,7 @@
 - **บัญชีกรรมการ:** `judge` — สิทธิ์ดูและส่งออกเท่านั้น แก้ไขข้อมูลไม่ได้ (เว็บเป็น static) · รหัสผ่านแจ้งแยก ไม่อยู่ใน repo
 
 ## ส่งงาน
-commit + push แล้วดับเบิลคลิก `SUBMIT.bat` → ส่ง `dist/itkpt681_submission/` (หรือ `.zip`) · รายละเอียดใน `CHECKLIST_ส่งงาน.md`
+ดับเบิลคลิก `BUILD_ALL.bat` = สร้างใหม่ทั้งหมด + commit/push + โฟลเดอร์ส่งงาน คัดลอกไป `D:\itkpt681_submission\` · หรือ commit + push แล้วดับเบิลคลิก `SUBMIT.bat` → ส่ง `dist/itkpt681_submission/` (หรือ `.zip`) · รายละเอียดใน `CHECKLIST_ส่งงาน.md`
 
 ## โครงสร้าง
 | ที่อยู่ | เนื้อหา |
@@ -38,6 +38,7 @@ commit + push แล้วดับเบิลคลิก `SUBMIT.bat` → ส
 | `src/build_qa.py` | `docs/qa_prep.pdf` สคริปต์พูดพร้อมเวลา + คำถาม-คำตอบ 13 ข้อ |
 | `src/build_submit_list.py` | `SUBMIT_NOW.html` รายการส่งงานแบบสด (นับถอยหลัง, ตรวจเว็บ/ไฟล์/GitHub/zip อัตโนมัติ) |
 | `src/build_package.py` | โฟลเดอร์ส่งงานตามโจทย์ 6 ข้อ `dist/itkpt681_submission/` + `.zip` |
+| `BUILD_ALL.bat` / `src/build_all.py` | ปุ่มเดียวทำทุกอย่าง: pipeline → notebook → สไลด์/เอกสาร → commit/push → โฟลเดอร์ส่งงาน → คัดลอกไป D:\ (ตรวจ SHA-256) |
 | `SUBMIT.bat` | ดับเบิลคลิกเดียว: สร้างโฟลเดอร์ส่งงาน + ตรวจทุกอย่าง (`SUBMIT_NOW.html`) |
 | `index.html` | เว็บแดชบอร์ด (ไฟล์เดียว ไม่มีไลบรารีภายนอก) |
 | `powerbi/` | โมเดล Power BI: Power Query, ความสัมพันธ์, DAX 20 measures, `build_report.py` (หน้า PBIR 5 หน้า) |

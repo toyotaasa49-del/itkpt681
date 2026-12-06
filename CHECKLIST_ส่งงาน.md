@@ -1,6 +1,10 @@
 # Checklist ส่งงาน — itkpt681
 
-## ส่งงานคลิกเดียว
+## ปุ่มเดียวทำทุกอย่าง (แนะนำ)
+ดับเบิลคลิก **`BUILD_ALL.bat`** (~1 นาที) → สร้างข้อมูล/notebook/สไลด์/เอกสารใหม่ทั้งหมด → commit + push → โฟลเดอร์ส่งงาน → คัดลอกไป **`D:\itkpt681_submission\`** + **`D:\itkpt681_submission.zip`** (ตรวจ SHA-256 ทุกไฟล์) → เปิดโฟลเดอร์และ `SUBMIT_NOW.html`
+ตัวเลือก: `--with-password` (ใส่รหัสผ่านในข้อ 2) · `--no-push` (ไม่มีเน็ต) · `--dest E:\` (USB ไดรฟ์อื่น)
+
+## ส่งงานคลิกเดียว (ไม่สร้างใหม่ ใช้ commit ล่าสุด)
 1. `git add -A` → `git commit -m "..."` → `git push` (ไฟล์ข้อ 4 สร้างจาก commit ล่าสุด)
 2. ดับเบิลคลิก **`SUBMIT.bat`** → ได้ `dist/itkpt681_submission/` + `dist/itkpt681_submission.zip` และเปิด `SUBMIT_NOW.html` (ตรวจอัตโนมัติ + นับถอยหลัง)
    ต้องการใส่รหัสผ่านในข้อ 2 ด้วย: `SUBMIT.bat --with-password`
