@@ -31,8 +31,12 @@ need = {'docs/quick_guide.pdf': '3_quick_guide.pdf', 'docs/infographic.pdf': '5_
 missing = [s for s in need if not (ROOT / s).exists()]
 if missing: print('หยุด: ไม่พบไฟล์', missing, '→ รัน python src/build_slides.py และ python src/build_docs.py'); sys.exit(1)
 
-for old in (DIST / 'itkpt681', DIST / 'itkpt681.zip', OUT, DIST / f'{NAME}.zip'):  # ล้างของเก่า (รวมรูปแบบเดิม 9 โฟลเดอร์)
-    shutil.rmtree(old, ignore_errors=True) if old.is_dir() else old.unlink(missing_ok=True)
+def clear(old):  # ลบของเก่า ถ้ามีไฟล์เปิดค้าง (เช่น Excel) บอกให้ปิดก่อน
+    try: shutil.rmtree(old) if old.is_dir() else old.unlink(missing_ok=True)
+    except PermissionError as e:
+        print(f'หยุด: ลบของเก่าไม่ได้เพราะมีโปรแกรมเปิดไฟล์อยู่:\n  {e.filename}\n'
+              'แก้: ปิดไฟล์นั้น (Excel / PDF / หน้าต่าง Explorer ที่อยู่ในโฟลเดอร์นั้น) แล้วรันใหม่'); sys.exit(1)
+for old in (DIST / 'itkpt681', DIST / 'itkpt681.zip', OUT, DIST / f'{NAME}.zip'): clear(old)  # รวมรูปแบบเดิม 9 โฟลเดอร์
 OUT.mkdir(parents=True)
 for src, dst in need.items(): shutil.copy2(ROOT / src, OUT / dst)
 subprocess.run(['git', '-C', str(ROOT), 'archive', '--format=zip', '--prefix=itkpt681/', '-o', str(OUT / '4_project_files.zip'), 'HEAD'], check=True)

@@ -72,7 +72,9 @@ run(PY, 'src/build_submit_list.py')
 step(6, f'คัดลอกไป {DEST}')
 src_dir, src_zip = ROOT / 'dist' / NAME, ROOT / 'dist' / f'{NAME}.zip'
 dst_dir, dst_zip = DEST / NAME, DEST / f'{NAME}.zip'
-shutil.rmtree(dst_dir, ignore_errors=True); dst_zip.unlink(missing_ok=True)
+try: shutil.rmtree(dst_dir, ignore_errors=False) if dst_dir.exists() else None; dst_zip.unlink(missing_ok=True)
+except PermissionError as e:
+    print(f'หยุด: ลบของเก่าใน {DEST} ไม่ได้ เพราะมีโปรแกรมเปิดไฟล์อยู่:\n  {e.filename}\nแก้: ปิดไฟล์นั้นแล้วรันใหม่'); sys.exit(1)
 shutil.copytree(src_dir, dst_dir); shutil.copy2(src_zip, dst_zip)
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 pairs = [(f, dst_dir / f.name) for f in src_dir.iterdir()] + [(src_zip, dst_zip)]
